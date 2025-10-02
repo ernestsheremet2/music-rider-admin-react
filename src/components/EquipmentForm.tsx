@@ -1,0 +1,143 @@
+import { useState, useEffect } from 'react';
+import { X } from 'lucide-react';
+import { Equipment } from '../lib/supabase';
+
+type EquipmentFormProps = {
+  equipment?: Equipment;
+  onSubmit: (data: Omit<Equipment, 'id' | 'created_at' | 'updated_at'>) => void;
+  onCancel: () => void;
+};
+
+export default function EquipmentForm({ equipment, onSubmit, onCancel }: EquipmentFormProps) {
+  const [formData, setFormData] = useState({
+    name: '',
+    descr: '',
+    icon: '',
+    inputs: 0,
+    outputs: 0,
+  });
+
+  useEffect(() => {
+    if (equipment) {
+      setFormData({
+        name: equipment.name,
+        descr: equipment.descr || '',
+        icon: equipment.icon || '',
+        inputs: equipment.inputs,
+        outputs: equipment.outputs,
+      });
+    }
+  }, [equipment]);
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    onSubmit(formData);
+  };
+
+  return (
+    <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
+      <div className="bg-white rounded-lg shadow-xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+        <div className="flex items-center justify-between p-6 border-b">
+          <h2 className="text-2xl font-bold text-gray-800">
+            {equipment ? 'Edit Equipment' : 'Add New Equipment'}
+          </h2>
+          <button
+            onClick={onCancel}
+            className="text-gray-500 hover:text-gray-700 transition-colors"
+          >
+            <X size={24} />
+          </button>
+        </div>
+
+        <form onSubmit={handleSubmit} className="p-6 space-y-4">
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-1">
+              Equipment Name *
+            </label>
+            <input
+              type="text"
+              required
+              value={formData.name}
+              onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              placeholder="Enter equipment name"
+            />
+          </div>
+
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-1">
+              Description
+            </label>
+            <textarea
+              value={formData.descr}
+              onChange={(e) => setFormData({ ...formData, descr: e.target.value })}
+              rows={4}
+              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              placeholder="Enter equipment description"
+            />
+          </div>
+
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-1">
+              Icon Name
+            </label>
+            <input
+              type="text"
+              value={formData.icon}
+              onChange={(e) => setFormData({ ...formData, icon: e.target.value })}
+              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              placeholder="Enter lucide icon name (e.g., Monitor, Mic, Camera)"
+            />
+            <p className="text-xs text-gray-500 mt-1">
+              Browse icons at <a href="https://lucide.dev/icons" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">lucide.dev/icons</a>
+            </p>
+          </div>
+
+          <div className="grid grid-cols-2 gap-4">
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-1">
+                Inputs
+              </label>
+              <input
+                type="number"
+                min="0"
+                value={formData.inputs}
+                onChange={(e) => setFormData({ ...formData, inputs: parseInt(e.target.value) || 0 })}
+                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              />
+            </div>
+
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-1">
+                Outputs
+              </label>
+              <input
+                type="number"
+                min="0"
+                value={formData.outputs}
+                onChange={(e) => setFormData({ ...formData, outputs: parseInt(e.target.value) || 0 })}
+                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              />
+            </div>
+          </div>
+
+          <div className="flex justify-end gap-3 pt-4">
+            <button
+              type="button"
+              onClick={onCancel}
+              className="px-6 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors"
+            >
+              Cancel
+            </button>
+            <button
+              type="submit"
+              className="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
+            >
+              {equipment ? 'Update' : 'Create'}
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  );
+}
