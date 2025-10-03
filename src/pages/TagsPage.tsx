@@ -5,8 +5,6 @@ import { supabase } from '../lib/supabase';
 type Tag = {
   id: string;
   name: string;
-  created_at: string;
-  updated_at: string;
 };
 
 export default function TagsPage() {
@@ -24,8 +22,8 @@ export default function TagsPage() {
     setLoading(true);
     const { data, error } = await supabase
       .from('tags')
-      .select('*')
-      .order('created_at', { ascending: false });
+      .select('id, name')
+      .order('name', { ascending: true });
 
     if (error) {
       console.error('Error fetching tags:', error);
@@ -42,7 +40,7 @@ export default function TagsPage() {
     if (editingTag) {
       const { error } = await supabase
         .from('tags')
-        .update({ name: formName, updated_at: new Date().toISOString() })
+        .update({ name: formName })
         .eq('id', editingTag.id);
 
       if (error) {
@@ -135,31 +133,31 @@ export default function TagsPage() {
           </button>
         </div>
       ) : (
-        <div className="space-y-3">
+        <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-4">
           {tags.map((tag) => (
             <div
               key={tag.id}
               className="bg-white rounded-lg shadow-sm hover:shadow-md transition-shadow border border-gray-200"
             >
-              <div className="flex items-center gap-6 p-4">
-                <div className="w-12 h-12 bg-gradient-to-br from-purple-50 to-pink-50 rounded-lg flex items-center justify-center flex-shrink-0">
-                  <TagsIcon size={24} className="text-purple-600" />
+              <div className="flex items-center gap-4 p-4">
+                <div className="w-10 h-10 bg-gradient-to-br from-purple-50 to-pink-50 rounded-lg flex items-center justify-center flex-shrink-0">
+                  <TagsIcon size={20} className="text-purple-600" />
                 </div>
 
                 <div className="flex-1 min-w-0">
-                  <h3 className="text-xl font-bold text-gray-800">{tag.name}</h3>
+                  <h3 className="text-lg font-bold text-gray-800 truncate">{tag.name}</h3>
                 </div>
 
                 <div className="flex gap-2 flex-shrink-0">
                   <button
                     onClick={() => handleEdit(tag)}
-                    className="flex items-center justify-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
+                    className="flex items-center justify-center gap-2 p-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
                   >
                     <Edit size={16} />
                   </button>
                   <button
                     onClick={() => handleDelete(tag.id)}
-                    className="flex items-center justify-center px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors"
+                    className="flex items-center justify-center p-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors"
                   >
                     <Trash2 size={16} />
                   </button>

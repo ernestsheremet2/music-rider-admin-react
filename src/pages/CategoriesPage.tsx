@@ -6,8 +6,6 @@ import { supabase } from '../lib/supabase';
 type Category = {
   id: string;
   name: string;
-  created_at: string;
-  updated_at: string;
 };
 
 export default function CategoriesPage() {
@@ -25,8 +23,8 @@ export default function CategoriesPage() {
     setLoading(true);
     const { data, error } = await supabase
       .from('categories')
-      .select('*')
-      .order('created_at', { ascending: false });
+      .select('id, name')
+      .order('name', { ascending: true });
 
     if (error) {
       console.error('Error fetching categories:', error);
@@ -43,7 +41,7 @@ export default function CategoriesPage() {
     if (editingCategory) {
       const { error } = await supabase
         .from('categories')
-        .update({ name: formName, updated_at: new Date().toISOString() })
+        .update({ name: formName })
         .eq('id', editingCategory.id);
 
       if (error) {
@@ -136,31 +134,31 @@ export default function CategoriesPage() {
           </button>
         </div>
       ) : (
-        <div className="space-y-3">
+        <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-4">
           {categories.map((category) => (
             <div
               key={category.id}
               className="bg-white rounded-lg shadow-sm hover:shadow-md transition-shadow border border-gray-200"
             >
-              <div className="flex items-center gap-6 p-4">
-                <div className="w-12 h-12 bg-gradient-to-br from-green-50 to-teal-50 rounded-lg flex items-center justify-center flex-shrink-0">
-                  <CategoryIcon size={24} className="text-green-600" />
+              <div className="flex items-center gap-4 p-4">
+                <div className="w-10 h-10 bg-gradient-to-br from-green-50 to-teal-50 rounded-lg flex items-center justify-center flex-shrink-0">
+                  <CategoryIcon size={20} className="text-green-600" />
                 </div>
 
                 <div className="flex-1 min-w-0">
-                  <h3 className="text-xl font-bold text-gray-800">{category.name}</h3>
+                  <h3 className="text-lg font-bold text-gray-800 truncate">{category.name}</h3>
                 </div>
 
                 <div className="flex gap-2 flex-shrink-0">
                   <button
                     onClick={() => handleEdit(category)}
-                    className="flex items-center justify-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
+                    className="flex items-center justify-center gap-2 p-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
                   >
                     <Edit size={16} />
                   </button>
                   <button
                     onClick={() => handleDelete(category.id)}
-                    className="flex items-center justify-center px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors"
+                    className="flex items-center justify-center p-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors"
                   >
                     <Trash2 size={16} />
                   </button>

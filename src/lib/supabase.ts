@@ -8,15 +8,11 @@ export const supabase = createClient(supabaseUrl, supabaseAnonKey);
 export type Tag = {
   id: string;
   name: string;
-  created_at: string;
-  updated_at: string;
 };
 
 export type Category = {
   id: string;
   name: string;
-  created_at: string;
-  updated_at: string;
 };
 
 export type Equipment = {
