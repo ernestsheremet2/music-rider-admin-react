@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Plus, RefreshCw } from 'lucide-react';
-import { supabase, Equipment } from '../lib/supabase';
+import { supabase, Equipment, Tag } from '../lib/supabase';
 import EquipmentCard from '../components/EquipmentCard';
 import EquipmentForm from '../components/EquipmentForm';
 
@@ -16,47 +16,90 @@ export default function EquipmentPage() {
 
   const fetchEquipment = async () => {
     setLoading(true);
-    const { data, error } = await supabase
+    const { data: equipmentData, error: equipmentError } = await supabase
       .from('equipment')
       .select('*')
       .order('created_at', { ascending: false });
 
-    if (error) {
-      console.error('Error fetching equipment:', error);
-    } else {
-      setEquipment(data || []);
+    if (equipmentError) {
+      console.error('Error fetching equipment:', equipmentError);
+      setLoading(false);
+      return;
     }
+
+    const equipmentWithTags = await Promise.all(
+      (equipmentData || []).map(async (eq) => {
+        const { data: tagData } = await supabase
+          .from('equipment_tags')
+          .select('tag_id, tags(id, name)')
+          .eq('equipment_id', eq.id);
+
+        const tags = tagData?.map((t: any) => t.tags).filter(Boolean) || [];
+        return { ...eq, tags };
+      })
+    );
+
+    setEquipment(equipmentWithTags);
     setLoading(false);
   };
 
   const handleCreate = async (data: Omit<Equipment, 'id' | 'created_at' | 'updated_at'>) => {
-    const { error } = await supabase.from('equipment').insert([data]);
+    const { tags, ...equipmentData } = data;
+    const { data: newEquipment, error } = await supabase
+      .from('equipment')
+      .insert([equipmentData])
+      .select()
+      .single();
 
     if (error) {
       console.error('Error creating equipment:', error);
       alert('Failed to create equipment');
-    } else {
-      setShowForm(false);
-      fetchEquipment();
+      return;
     }
+
+    if (tags && tags.length > 0 && newEquipment) {
+      const equipmentTags = tags.map((tag: Tag) => ({
+        equipment_id: newEquipment.id,
+        tag_id: tag.id,
+      }));
+      await supabase.from('equipment_tags').insert(equipmentTags);
+    }
+
+    setShowForm(false);
+    fetchEquipment();
   };
 
   const handleUpdate = async (data: Omit<Equipment, 'id' | 'created_at' | 'updated_at'>) => {
     if (!editingEquipment) return;
 
+    const { tags, ...equipmentData } = data;
     const { error } = await supabase
       .from('equipment')
-      .update(data)
+      .update(equipmentData)
       .eq('id', editingEquipment.id);
 
     if (error) {
       console.error('Error updating equipment:', error);
       alert('Failed to update equipment');
-    } else {
-      setShowForm(false);
-      setEditingEquipment(undefined);
-      fetchEquipment();
+      return;
     }
+
+    await supabase
+      .from('equipment_tags')
+      .delete()
+      .eq('equipment_id', editingEquipment.id);
+
+    if (tags && tags.length > 0) {
+      const equipmentTags = tags.map((tag: Tag) => ({
+        equipment_id: editingEquipment.id,
+        tag_id: tag.id,
+      }));
+      await supabase.from('equipment_tags').insert(equipmentTags);
+    }
+
+    setShowForm(false);
+    setEditingEquipment(undefined);
+    fetchEquipment();
   };
 
   const handleDelete = async (id: string) => {

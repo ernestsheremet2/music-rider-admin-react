@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { X } from 'lucide-react';
-import { Equipment } from '../lib/supabase';
+import { supabase, Equipment, Tag } from '../lib/supabase';
 
 type EquipmentFormProps = {
   equipment?: Equipment;
@@ -15,7 +15,13 @@ export default function EquipmentForm({ equipment, onSubmit, onCancel }: Equipme
     icon: '',
     inputs: 0,
     outputs: 0,
+    tags: [] as Tag[],
   });
+  const [availableTags, setAvailableTags] = useState<Tag[]>([]);
+
+  useEffect(() => {
+    fetchTags();
+  }, []);
 
   useEffect(() => {
     if (equipment) {
@@ -25,13 +31,42 @@ export default function EquipmentForm({ equipment, onSubmit, onCancel }: Equipme
         icon: equipment.icon || '',
         inputs: equipment.inputs,
         outputs: equipment.outputs,
+        tags: equipment.tags || [],
       });
     }
   }, [equipment]);
 
+  const fetchTags = async () => {
+    const { data, error } = await supabase
+      .from('tags')
+      .select('*')
+      .order('name');
+
+    if (error) {
+      console.error('Error fetching tags:', error);
+    } else {
+      setAvailableTags(data || []);
+    }
+  };
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     onSubmit(formData);
+  };
+
+  const toggleTag = (tag: Tag) => {
+    const isSelected = formData.tags.some((t) => t.id === tag.id);
+    if (isSelected) {
+      setFormData({
+        ...formData,
+        tags: formData.tags.filter((t) => t.id !== tag.id),
+      });
+    } else {
+      setFormData({
+        ...formData,
+        tags: [...formData.tags, tag],
+      });
+    }
   };
 
   return (
@@ -118,6 +153,31 @@ export default function EquipmentForm({ equipment, onSubmit, onCancel }: Equipme
                 onChange={(e) => setFormData({ ...formData, outputs: parseInt(e.target.value) || 0 })}
                 className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
               />
+            </div>
+          </div>
+
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-2">
+              Tags
+            </label>
+            <div className="flex flex-wrap gap-2">
+              {availableTags.map((tag) => {
+                const isSelected = formData.tags.some((t) => t.id === tag.id);
+                return (
+                  <button
+                    key={tag.id}
+                    type="button"
+                    onClick={() => toggleTag(tag)}
+                    className={`px-3 py-1 rounded-full text-sm font-medium transition-colors ${
+                      isSelected
+                        ? 'bg-blue-600 text-white'
+                        : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                    }`}
+                  >
+                    {tag.name}
+                  </button>
+                );
+              })}
             </div>
           </div>
 

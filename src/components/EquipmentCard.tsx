@@ -1,4 +1,4 @@
-import { CreditCard as Edit, Trash2, ArrowRightCircle, ArrowLeftCircle, Video as LucideIcon } from 'lucide-react';
+import { Edit, Trash2, ArrowRightCircle, ArrowLeftCircle, LucideIcon } from 'lucide-react';
 import * as Icons from 'lucide-react';
 import { Equipment } from '../lib/supabase';
 
@@ -26,7 +26,19 @@ export default function EquipmentCard({ equipment, onEdit, onDelete }: Equipment
         <div className="flex-1 min-w-0">
           <h3 className="text-xl font-bold text-gray-800 mb-1">{equipment.name}</h3>
           {equipment.descr && (
-            <p className="text-gray-600 text-sm line-clamp-1">{equipment.descr}</p>
+            <p className="text-gray-600 text-sm line-clamp-1 mb-2">{equipment.descr}</p>
+          )}
+          {equipment.tags && equipment.tags.length > 0 && (
+            <div className="flex flex-wrap gap-1 mt-2">
+              {equipment.tags.map((tag) => (
+                <span
+                  key={tag.id}
+                  className="px-2 py-0.5 bg-gray-100 text-gray-600 text-xs rounded-full"
+                >
+                  {tag.name}
+                </span>
+              ))}
+            </div>
           )}
         </div>
 
