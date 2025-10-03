@@ -1,4 +1,4 @@
-import { Edit, Trash2, ArrowRightCircle, ArrowLeftCircle, LucideIcon } from 'lucide-react';
+import { CreditCard as Edit, Trash2, ArrowRightCircle, ArrowLeftCircle, Video as LucideIcon } from 'lucide-react';
 import * as Icons from 'lucide-react';
 import { Equipment } from '../lib/supabase';
 
