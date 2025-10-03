@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Plus, RefreshCw, Edit, Trash2, FileText, CheckCircle, Circle } from 'lucide-react';
+import { Plus, RefreshCw, CreditCard as Edit, Trash2, FileText, CheckCircle, Circle } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 
 type Article = {
