@@ -15,6 +15,16 @@ export type Category = {
   name: string;
 };
 
+export type Article = {
+  id: string;
+  title: string;
+  content: string;
+  category_id: string | null;
+  published: boolean;
+  created_at: string;
+  updated_at: string;
+};
+
 export type Equipment = {
   id: string;
   name: string;
@@ -22,7 +32,7 @@ export type Equipment = {
   icon: string | null;
   inputs: number;
   outputs: number;
-  category_id: string | null;
+  category_id: string;
   category?: Category;
   created_at: string;
   updated_at: string;

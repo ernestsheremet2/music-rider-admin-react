@@ -42,20 +42,18 @@ export default function EquipmentCard({ equipment, onEdit, onDelete }: Equipment
           )}
         </div>
 
-        <div className="flex items-center gap-6 flex-shrink-0">
-          <div className="flex items-center gap-2 text-sm">
-            <ArrowRightCircle size={18} className="text-green-600" />
-            <span className="font-medium text-gray-700">{equipment.inputs}</span>
-            <span className="text-gray-500">in</span>
-          </div>
-          <div className="flex items-center gap-2 text-sm">
-            <ArrowLeftCircle size={18} className="text-blue-600" />
-            <span className="font-medium text-gray-700">{equipment.outputs}</span>
-            <span className="text-gray-500">out</span>
-          </div>
-        </div>
-
-        <div className="flex gap-2 flex-shrink-0">
+          <div className="flex flex-col gap-2 flex-shrink-0">
+            <div className="flex items-center gap-2">
+              <ArrowRightCircle size={18} className="text-green-600" />
+                  <span className="font-medium text-gray-700">{equipment.inputs}</span>
+                  <span className="text-gray-500 text-sm">in</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <ArrowLeftCircle size={18} className="text-blue-600" />
+                  <span className="font-medium text-gray-700">{equipment.outputs}</span>
+                  <span className="text-gray-500 text-sm">out</span>
+            </div>
+          </div>        <div className="flex gap-2 flex-shrink-0">
           <button
             onClick={() => onEdit(equipment)}
             className="flex items-center justify-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"

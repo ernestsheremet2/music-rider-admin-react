@@ -1,25 +1,62 @@
-import { useState, useEffect } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { Plus, RefreshCw } from 'lucide-react';
-import { supabase, Equipment, Tag } from '../lib/supabase';
+import { supabase, Equipment, Tag, Category } from '../lib/supabase';
+
+type CategoryWithCount = Category & { count: number };
 import EquipmentCard from '../components/EquipmentCard';
 import EquipmentForm from '../components/EquipmentForm';
 
 export default function EquipmentPage() {
   const [equipment, setEquipment] = useState<Equipment[]>([]);
+  const [categories, setCategories] = useState<CategoryWithCount[]>([]);
+  const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [loading, setLoading] = useState(true);
   const [showForm, setShowForm] = useState(false);
   const [editingEquipment, setEditingEquipment] = useState<Equipment | undefined>();
 
-  useEffect(() => {
-    fetchEquipment();
-  }, []);
-
-  const fetchEquipment = async () => {
-    setLoading(true);
-    const { data: equipmentData, error: equipmentError } = await supabase
-      .from('equipment')
+  const fetchCategories = async () => {
+    const { data: categoriesData, error: categoriesError } = await supabase
+      .from('categories')
       .select('*')
-      .order('created_at', { ascending: false });
+      .order('name');
+
+    if (categoriesError) {
+      console.error('Error fetching categories:', categoriesError);
+      return;
+    }
+
+    // Get count of equipment per category
+    const equipmentCounts: Record<string, number> = {};
+    const { data: equipmentData } = await supabase
+      .from('equipment')
+      .select('category_id');
+
+    (equipmentData || []).forEach((item) => {
+      if (item.category_id) {
+        equipmentCounts[item.category_id] = (equipmentCounts[item.category_id] || 0) + 1;
+      }
+    });
+
+    const categoriesWithCount = (categoriesData || []).map((category) => ({
+      ...category,
+      count: equipmentCounts[category.id] || 0,
+    }));
+
+    setCategories(categoriesWithCount);
+  };
+
+  const fetchEquipment = useCallback(async () => {
+    setLoading(true);
+    let query = supabase
+      .from('equipment')
+      .select('*, category:categories(*)')
+      .order('name');
+
+    if (selectedCategory !== 'all') {
+      query = query.eq('category_id', selectedCategory);
+    }
+
+    const { data: equipmentData, error: equipmentError } = await query;
 
     if (equipmentError) {
       console.error('Error fetching equipment:', equipmentError);
@@ -34,14 +71,29 @@ export default function EquipmentPage() {
           .select('tag_id, tags(id, name)')
           .eq('equipment_id', eq.id);
 
-        const tags = tagData?.map((t: any) => t.tags).filter(Boolean) || [];
+        interface EquipmentTagJoin {
+          tag_id: string;
+          tags: {
+            id: string;
+            name: string;
+          }[];
+        }
+        const tags = tagData?.flatMap((t: EquipmentTagJoin) => t.tags) || [];
         return { ...eq, tags };
       })
     );
 
     setEquipment(equipmentWithTags);
     setLoading(false);
-  };
+  }, [selectedCategory]);
+
+  useEffect(() => {
+    fetchCategories();
+  }, []);
+
+  useEffect(() => {
+    fetchEquipment();
+  }, [fetchEquipment]);
 
   const handleCreate = async (data: Omit<Equipment, 'id' | 'created_at' | 'updated_at'>) => {
     const { tags, ...equipmentData } = data;
@@ -127,7 +179,7 @@ export default function EquipmentPage() {
 
   return (
     <div>
-      <div className="mb-8">
+      <div className="mb-4">
         <div className="flex items-center justify-between mb-2">
           <h1 className="text-4xl font-bold text-gray-800">Equipment</h1>
           <div className="flex gap-3">
@@ -151,6 +203,34 @@ export default function EquipmentPage() {
         <p className="text-gray-600">Manage your equipment inventory</p>
       </div>
 
+      <div className="flex gap-2 overflow-x-auto pb-4 mb-6 -mx-2 px-2">
+        <button
+          onClick={() => setSelectedCategory('all')}
+          className={`px-4 py-2 rounded-full whitespace-nowrap transition-colors ${
+            selectedCategory === 'all'
+              ? 'bg-blue-600 text-white shadow-md'
+              : 'bg-blue-50 text-blue-600 hover:bg-blue-100 border border-blue-100'
+          }`}
+        >
+          All Equipment
+          <span className="ml-2 text-xs opacity-75">({categories.reduce((sum, cat) => sum + cat.count, 0)})</span>
+        </button>
+        {categories.map((category) => (
+          <button
+            key={category.id}
+            onClick={() => setSelectedCategory(category.id)}
+            className={`px-4 py-2 rounded-full whitespace-nowrap transition-colors ${
+              selectedCategory === category.id
+                ? 'bg-blue-600 text-white shadow-md'
+                : 'bg-blue-50 text-blue-600 hover:bg-blue-100 border border-blue-100'
+            }`}
+          >
+            {category.name}
+            <span className="ml-2 text-xs opacity-75">({category.count})</span>
+          </button>
+        ))}        
+      </div>
+
       {loading ? (
         <div className="flex items-center justify-center py-16">
           <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600"></div>
@@ -167,7 +247,7 @@ export default function EquipmentPage() {
           </button>
         </div>
       ) : (
-        <div className="space-y-3">
+        <div className="grid grid-cols-1 xl:grid-cols-2 gap-4">
           {equipment.map((item) => (
             <EquipmentCard
               key={item.id}
