@@ -12,6 +12,13 @@ export type Tag = {
   updated_at: string;
 };
 
+export type Category = {
+  id: string;
+  name: string;
+  created_at: string;
+  updated_at: string;
+};
+
 export type Equipment = {
   id: string;
   name: string;
@@ -19,6 +26,8 @@ export type Equipment = {
   icon: string | null;
   inputs: number;
   outputs: number;
+  category_id: string | null;
+  category?: Category;
   created_at: string;
   updated_at: string;
   tags?: Tag[];

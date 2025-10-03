@@ -6,7 +6,8 @@
       - `id` (uuid, primary key) - Unique identifier for each equipment
       - `name` (text, not null) - Equipment name
       - `descr` (text) - Equipment description
-      - `picture` (text) - URL or path to equipment picture
+  - `picture` (text) - URL or path to equipment picture
+  - `category_id` (uuid, foreign key to categories)
       - `inputs` (integer, default 0) - Number of input connections
       - `outputs` (integer, default 0) - Number of output connections
       - `created_at` (timestamptz) - Timestamp when equipment was created
@@ -27,6 +28,7 @@ CREATE TABLE IF NOT EXISTS equipment (
   picture text,
   inputs integer DEFAULT 0,
   outputs integer DEFAULT 0,
+  category_id uuid REFERENCES categories(id) ON DELETE SET NULL,
   created_at timestamptz DEFAULT now(),
   updated_at timestamptz DEFAULT now()
 );

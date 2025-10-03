@@ -6,34 +6,32 @@ type Article = {
   id: string;
   title: string;
   content: string;
-  slug_id: string | null;
+  category_id: string | null;
   published: boolean;
   created_at: string;
   updated_at: string;
 };
 
-type Slug = {
+type Category = {
   id: string;
-  slug: string;
-  title: string;
+  name: string;
 };
-
 export default function ArticlesPage() {
   const [articles, setArticles] = useState<Article[]>([]);
-  const [slugs, setSlugs] = useState<Slug[]>([]);
+  const [categories, setCategories] = useState<Category[]>([]);
   const [loading, setLoading] = useState(true);
   const [showForm, setShowForm] = useState(false);
   const [editingArticle, setEditingArticle] = useState<Article | undefined>();
   const [formData, setFormData] = useState({
     title: '',
     content: '',
-    slug_id: '',
+    category_id: '',
     published: false,
   });
 
   useEffect(() => {
     fetchArticles();
-    fetchSlugs();
+    fetchCategories();
   }, []);
 
   const fetchArticles = async () => {
@@ -51,16 +49,15 @@ export default function ArticlesPage() {
     setLoading(false);
   };
 
-  const fetchSlugs = async () => {
+  const fetchCategories = async () => {
     const { data, error } = await supabase
-      .from('slugs')
+      .from('categories')
       .select('*')
-      .order('title');
-
+      .order('name');
     if (error) {
-      console.error('Error fetching slugs:', error);
+      console.error('Error fetching categories:', error);
     } else {
-      setSlugs(data || []);
+      setCategories(data || []);
     }
   };
 
@@ -70,7 +67,7 @@ export default function ArticlesPage() {
 
     const dataToSubmit = {
       ...formData,
-      slug_id: formData.slug_id || null,
+      category_id: formData.category_id || null,
     };
 
     if (editingArticle) {
@@ -80,13 +77,12 @@ export default function ArticlesPage() {
         .eq('id', editingArticle.id);
 
       if (error) {
-        console.error('Error updating article:', error);
         alert('Failed to update article');
       } else {
         setShowForm(false);
         setEditingArticle(undefined);
-        setFormData({ title: '', content: '', slug_id: '', published: false });
-        fetchArticles();
+        setFormData({ title: '', content: '', category_id: '', published: false });
+        fetchCategories();
       }
     } else {
       const { error } = await supabase.from('articles').insert([dataToSubmit]);
@@ -96,7 +92,7 @@ export default function ArticlesPage() {
         alert('Failed to create article');
       } else {
         setShowForm(false);
-        setFormData({ title: '', content: '', slug_id: '', published: false });
+        setFormData({ title: '', content: '', category_id: '', published: false });
         fetchArticles();
       }
     }
@@ -107,17 +103,13 @@ export default function ArticlesPage() {
     setFormData({
       title: article.title,
       content: article.content,
-      slug_id: article.slug_id || '',
+      category_id: article.category_id || '',
       published: article.published,
     });
-    setShowForm(true);
   };
 
   const handleDelete = async (id: string) => {
-    if (!confirm('Are you sure you want to delete this article?')) return;
-
     const { error } = await supabase.from('articles').delete().eq('id', id);
-
     if (error) {
       console.error('Error deleting article:', error);
       alert('Failed to delete article');
@@ -129,7 +121,7 @@ export default function ArticlesPage() {
   const handleCancel = () => {
     setShowForm(false);
     setEditingArticle(undefined);
-    setFormData({ title: '', content: '', slug_id: '', published: false });
+    setFormData({ title: '', content: '', category_id: '', published: false });
   };
 
   return (
@@ -160,7 +152,7 @@ export default function ArticlesPage() {
 
       {loading ? (
         <div className="flex items-center justify-center py-16">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600"></div>
+      category_id: article.category_id || '',
         </div>
       ) : articles.length === 0 ? (
         <div className="text-center py-16">
@@ -258,17 +250,17 @@ export default function ArticlesPage() {
 
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-1">
-                  Slug
+                  Category
                 </label>
                 <select
-                  value={formData.slug_id}
-                  onChange={(e) => setFormData({ ...formData, slug_id: e.target.value })}
+                  value={formData.category_id}
+                  onChange={(e) => setFormData({ ...formData, category_id: e.target.value })}
                   className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                 >
-                  <option value="">No slug</option>
-                  {slugs.map((slug) => (
-                    <option key={slug.id} value={slug.id}>
-                      {slug.title} (/{slug.slug})
+                  <option value="">No category</option>
+                  {categories.map((category) => (
+                    <option key={category.id} value={category.id}>
+                      {category.name}
                     </option>
                   ))}
                 </select>

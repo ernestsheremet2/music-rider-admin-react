@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { X } from 'lucide-react';
-import { supabase, Equipment, Tag } from '../lib/supabase';
+import { supabase, Equipment, Tag, Category } from '../lib/supabase';
 
 type EquipmentFormProps = {
   equipment?: Equipment;
@@ -15,12 +15,15 @@ export default function EquipmentForm({ equipment, onSubmit, onCancel }: Equipme
     icon: '',
     inputs: 0,
     outputs: 0,
+    category_id: '',
     tags: [] as Tag[],
   });
   const [availableTags, setAvailableTags] = useState<Tag[]>([]);
+  const [availableCategories, setAvailableCategories] = useState<Category[]>([]);
 
   useEffect(() => {
     fetchTags();
+    fetchCategories();
   }, []);
 
   useEffect(() => {
@@ -31,10 +34,22 @@ export default function EquipmentForm({ equipment, onSubmit, onCancel }: Equipme
         icon: equipment.icon || '',
         inputs: equipment.inputs,
         outputs: equipment.outputs,
+        category_id: equipment.category_id || '',
         tags: equipment.tags || [],
       });
     }
   }, [equipment]);
+  const fetchCategories = async () => {
+    const { data, error } = await supabase
+      .from('categories')
+      .select('*')
+      .order('name');
+    if (error) {
+      console.error('Error fetching categories:', error);
+    } else {
+      setAvailableCategories(data || []);
+    }
+  };
 
   const fetchTags = async () => {
     const { data, error } = await supabase
@@ -126,6 +141,22 @@ export default function EquipmentForm({ equipment, onSubmit, onCancel }: Equipme
             <p className="text-xs text-gray-500 mt-1">
               Browse icons at <a href="https://lucide.dev/icons" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">lucide.dev/icons</a>
             </p>
+          </div>
+
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-1">
+              Category
+            </label>
+            <select
+              value={formData.category_id}
+              onChange={(e) => setFormData({ ...formData, category_id: e.target.value })}
+              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+            >
+              <option value="">No category</option>
+              {availableCategories.map((cat) => (
+                <option key={cat.id} value={cat.id}>{cat.name}</option>
+              ))}
+            </select>
           </div>
 
           <div className="grid grid-cols-2 gap-4">

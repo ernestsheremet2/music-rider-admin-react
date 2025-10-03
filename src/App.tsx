@@ -2,7 +2,7 @@ import { useState } from 'react';
 import Navigation from './components/Navigation';
 import EquipmentPage from './pages/EquipmentPage';
 import TagsPage from './pages/TagsPage';
-import SlugsPage from './pages/SlugsPage';
+import CategoriesPage from './pages/SlugsPage';
 import ArticlesPage from './pages/ArticlesPage';
 import InternationalPage from './pages/InternationalPage';
 
@@ -15,8 +15,8 @@ function App() {
         return <EquipmentPage />;
       case 'tags':
         return <TagsPage />;
-      case 'slugs':
-        return <SlugsPage />;
+      case 'categories':
+        return <CategoriesPage />;
       case 'articles':
         return <ArticlesPage />;
       case 'international':

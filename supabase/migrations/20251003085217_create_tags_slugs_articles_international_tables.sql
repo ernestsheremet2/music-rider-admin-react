@@ -1,5 +1,5 @@
 /*
-  # Create Tags, Slugs, Article, and International tables
+  # Create Tags, Categories, Article, and International tables
 
   1. New Tables
     - `tags`
@@ -8,10 +8,9 @@
       - `created_at` (timestamptz)
       - `updated_at` (timestamptz)
     
-    - `slugs`
+    - `categories`
       - `id` (uuid, primary key)
-      - `slug` (text, unique) - URL-friendly slug
-      - `title` (text) - Display title
+      - `name` (text, unique) - Category name
       - `created_at` (timestamptz)
       - `updated_at` (timestamptz)
     
@@ -19,7 +18,7 @@
       - `id` (uuid, primary key)
       - `title` (text) - Article title
       - `content` (text) - Article content
-      - `slug_id` (uuid, foreign key to slugs)
+  - `category_id` (uuid, foreign key to categories)
       - `published` (boolean) - Publication status
       - `created_at` (timestamptz)
       - `updated_at` (timestamptz)
@@ -59,35 +58,33 @@ CREATE POLICY "Public users can update tags"
 CREATE POLICY "Public users can delete tags"
   ON tags FOR DELETE TO anon USING (true);
 
--- Create slugs table
-CREATE TABLE IF NOT EXISTS slugs (
+-- Create categories table
+CREATE TABLE IF NOT EXISTS categories (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
-  slug text UNIQUE NOT NULL,
-  title text NOT NULL,
+  name text UNIQUE NOT NULL,
   created_at timestamptz DEFAULT now(),
   updated_at timestamptz DEFAULT now()
 );
 
-ALTER TABLE slugs ENABLE ROW LEVEL SECURITY;
+ALTER TABLE categories ENABLE ROW LEVEL SECURITY;
 
-CREATE POLICY "Public users can read slugs"
-  ON slugs FOR SELECT TO anon USING (true);
+CREATE POLICY "Public users can read categories"
+  ON categories FOR SELECT TO anon USING (true);
 
-CREATE POLICY "Public users can insert slugs"
-  ON slugs FOR INSERT TO anon WITH CHECK (true);
+CREATE POLICY "Public users can insert categories"
+  ON categories FOR INSERT TO anon WITH CHECK (true);
 
-CREATE POLICY "Public users can update slugs"
-  ON slugs FOR UPDATE TO anon USING (true) WITH CHECK (true);
+CREATE POLICY "Public users can update categories"
+  ON categories FOR UPDATE TO anon USING (true) WITH CHECK (true);
 
-CREATE POLICY "Public users can delete slugs"
-  ON slugs FOR DELETE TO anon USING (true);
+CREATE POLICY "Public users can delete categories"
+  ON categories FOR DELETE TO anon USING (true);
 
--- Create articles table
 CREATE TABLE IF NOT EXISTS articles (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   title text NOT NULL,
   content text DEFAULT '',
-  slug_id uuid REFERENCES slugs(id) ON DELETE SET NULL,
+  category_id uuid REFERENCES categories(id) ON DELETE SET NULL,
   published boolean DEFAULT false,
   created_at timestamptz DEFAULT now(),
   updated_at timestamptz DEFAULT now()
@@ -133,6 +130,6 @@ CREATE POLICY "Public users can delete international"
   ON international FOR DELETE TO anon USING (true);
 
 -- Create indexes for better performance
-CREATE INDEX IF NOT EXISTS idx_articles_slug_id ON articles(slug_id);
+CREATE INDEX IF NOT EXISTS idx_articles_category_id ON articles(category_id);
 CREATE INDEX IF NOT EXISTS idx_international_key ON international(key);
 CREATE INDEX IF NOT EXISTS idx_international_locale ON international(locale);
