@@ -167,12 +167,19 @@ export default function EquipmentForm({ equipment, onSubmit, onCancel }: Equipme
               className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
             />
             {formData.picture && (
-              <div className="mt-2">
+              <div className="mt-2 relative w-fit">
                 <img
                   src={formData.picture}
                   alt="Preview"
                   className="w-32 h-32 object-cover rounded-lg border border-gray-300"
                 />
+                <button
+                  type="button"
+                  onClick={() => setFormData({ ...formData, picture: '' })}
+                  className="absolute -top-2 -right-2 p-1 bg-red-500 text-white rounded-full hover:bg-red-600 transition-colors"
+                >
+                  <X size={16} />
+                </button>
               </div>
             )}
           </div>

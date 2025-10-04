@@ -125,7 +125,7 @@ export default function ArticlesPage() {
   const handleCancel = () => {
     setShowForm(false);
     setEditingArticle(undefined);
-    setFormData({ title: '', content: '', slug_id: '', published: false });
+    setFormData({ title: '', content: '', category_id: '', published: false });
   };
 
   return (
@@ -219,19 +219,21 @@ export default function ArticlesPage() {
                 />
               </div>
 
+
+
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-1">
-                  Slug
+                  Category
                 </label>
                 <select
-                  value={formData.slug_id}
-                  onChange={(e) => setFormData({ ...formData, slug_id: e.target.value })}
+                  value={formData.category_id}
+                  onChange={(e) => setFormData({ ...formData, category_id: e.target.value })}
                   className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                 >
-                  <option value="">No slug</option>
-                  {slugs.map((slug) => (
-                    <option key={slug.id} value={slug.id}>
-                      {slug.title} (/{slug.slug})
+                  <option value="">No category</option>
+                  {categories.map((category) => (
+                    <option key={category.id} value={category.id}>
+                      {category.name}
                     </option>
                   ))}
                 </select>
