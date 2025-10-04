@@ -1,4 +1,5 @@
 import { createClient } from '@supabase/supabase-js';
+import { Locale } from './locales';
 
 const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
 const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
@@ -27,7 +28,7 @@ export type Article = {
 
 export type Equipment = {
   id: string;
-  name: string;
+  name: Record<Locale, string>;
   descr: string | null;
   icon: string | null;
   inputs: number;

@@ -11,7 +11,10 @@ type EquipmentFormProps = {
 
 export default function EquipmentForm({ equipment, onSubmit, onCancel }: EquipmentFormProps) {
   const [formData, setFormData] = useState({
-    name: '',
+    name: {
+      [Locale.English]: '',
+      [Locale.Russian]: '',
+    },
     descr: '',
     icon: '',
     inputs: 0,
@@ -32,14 +35,6 @@ export default function EquipmentForm({ equipment, onSubmit, onCancel }: Equipme
     if (equipment) {
       // Handle both old string format and new localized object format
       const getNameData = () => {
-        if (typeof equipment.name === 'string') {
-          return {
-            [Locale.English]: equipment.name,
-            [Locale.Russian]: equipment.name,
-          };
-        }
-        
-        // If it's already an object, ensure it has all required locales
         if (equipment.name && typeof equipment.name === 'object') {
           return {
             [Locale.English]: equipment.name[Locale.English] || '',

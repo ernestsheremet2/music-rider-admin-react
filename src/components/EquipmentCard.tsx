@@ -15,19 +15,14 @@ export default function EquipmentCard({ equipment, onEdit, onDelete }: Equipment
   const iconName = equipment.icon || 'Box';
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const IconComponent = (Icons as any)[iconName];
-  // Handle both old string format and new localized object format
-  const getDisplayName = () => {
-    if (typeof equipment.name === 'string') {
-      return equipment.name;
-    }
-    
-    // Use improved localizedContent function
+
+  const getDisplayName = () => {    
     const localizedName = localizedContent(equipment.name, locale);
     if (localizedName) {
       return localizedName;
     }
     
-    return 'Unnamed Equipment';
+    return 'No Name';
   };
   const displayName = getDisplayName();
 
