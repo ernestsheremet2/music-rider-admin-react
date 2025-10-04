@@ -9,6 +9,7 @@ import ProfilePage from './pages/ProfilePage';
 import LoginPage from './pages/LoginPage';
 import RegisterPage from './pages/RegisterPage';
 import { AuthProvider } from './lib/auth';
+import { LocaleProvider } from './lib/locale-context';
 import { useAuth } from './lib/hooks';
 
 function ProtectedRoute({ children }: { children: React.ReactNode }) {
@@ -68,9 +69,11 @@ function AppRoutes() {
 
 function App() {
   return (
-    <AuthProvider>
-      <AppRoutes />
-    </AuthProvider>
+    <LocaleProvider>
+      <AuthProvider>
+        <AppRoutes />
+      </AuthProvider>
+    </LocaleProvider>
   );
 }
 

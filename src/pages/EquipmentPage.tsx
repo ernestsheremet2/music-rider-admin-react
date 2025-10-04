@@ -1,12 +1,15 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { Plus, RefreshCw } from 'lucide-react';
 import { supabase, Equipment, Tag, Category } from '../lib/supabase';
+import { useLocale } from '../lib/locale-context';
+import { localizedContent, Locale } from '../lib/locales';
 
 type CategoryWithCount = Category & { count: number };
 import EquipmentCard from '../components/EquipmentCard';
 import EquipmentForm from '../components/EquipmentForm';
 
 export default function EquipmentPage() {
+  const { locale } = useLocale();
   const [equipment, setEquipment] = useState<Equipment[]>([]);
   const [categories, setCategories] = useState<CategoryWithCount[]>([]);
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
@@ -49,8 +52,7 @@ export default function EquipmentPage() {
     setLoading(true);
     let query = supabase
       .from('equipment')
-      .select('*, category:categories(*)')
-      .order('name');
+      .select('*, category:categories(*)');
 
     if (selectedCategory !== 'all') {
       query = query.eq('category_id', selectedCategory);
@@ -83,9 +85,37 @@ export default function EquipmentPage() {
       })
     );
 
+    // Sort by localized name
+    equipmentWithTags.sort((a, b) => {
+      // Handle both old string format and new localized object format
+      const getDisplayName = (equipment: Equipment) => {
+        if (typeof equipment.name === 'string') {
+          return equipment.name;
+        }
+        
+        // Use improved localizedContent function
+        const localizedName = localizedContent(equipment.name, locale);
+        if (localizedName) {
+          return localizedName;
+        }
+        
+        // Fallback to English
+        const englishName = localizedContent(equipment.name, Locale.English);
+        if (englishName) {
+          return englishName;
+        }
+        
+        return '';
+      };
+      
+      const nameA = getDisplayName(a);
+      const nameB = getDisplayName(b);
+      return nameA.localeCompare(nameB);
+    });
+
     setEquipment(equipmentWithTags);
     setLoading(false);
-  }, [selectedCategory]);
+  }, [selectedCategory, locale]);
 
   useEffect(() => {
     fetchCategories();

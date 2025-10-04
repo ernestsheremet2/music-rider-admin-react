@@ -1,5 +1,6 @@
 import { Package, Tags, Folder, FileText, Globe, User } from 'lucide-react';
 import { NavLink } from 'react-router-dom';
+import LocaleSwitcher from './LocaleSwitcher';
 
 const navItems = [
   { to: '/equipment', label: 'Equipment', icon: Package },
@@ -42,6 +43,9 @@ export default function Navigation() {
       </div>
 
       <div className="py-4 border-t border-gray-800">
+        <div className="px-6 py-3">
+          <LocaleSwitcher />
+        </div>
         <NavLink
           to="/profile"
           className={({ isActive }) => `w-full flex items-center gap-3 px-6 py-3 text-left transition-colors rounded-lg ${

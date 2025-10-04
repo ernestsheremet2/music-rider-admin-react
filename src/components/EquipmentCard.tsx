@@ -1,6 +1,8 @@
-import { CreditCard as Edit, Trash2, ArrowRightCircle, ArrowLeftCircle, Video as LucideIcon } from 'lucide-react';
+import { CreditCard as Edit, Trash2, ArrowRightCircle, ArrowLeftCircle } from 'lucide-react';
 import * as Icons from 'lucide-react';
 import { Equipment } from '../lib/supabase';
+import { useLocale } from '../lib/locale-context';
+import { localizedContent } from '../lib/locales';
 
 type EquipmentCardProps = {
   equipment: Equipment;
@@ -9,8 +11,25 @@ type EquipmentCardProps = {
 };
 
 export default function EquipmentCard({ equipment, onEdit, onDelete }: EquipmentCardProps) {
+  const { locale } = useLocale();
   const iconName = equipment.icon || 'Box';
-  const IconComponent = (Icons as any)[iconName] as LucideIcon;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const IconComponent = (Icons as any)[iconName];
+  // Handle both old string format and new localized object format
+  const getDisplayName = () => {
+    if (typeof equipment.name === 'string') {
+      return equipment.name;
+    }
+    
+    // Use improved localizedContent function
+    const localizedName = localizedContent(equipment.name, locale);
+    if (localizedName) {
+      return localizedName;
+    }
+    
+    return 'Unnamed Equipment';
+  };
+  const displayName = getDisplayName();
 
   return (
     <div className="bg-white rounded-lg shadow-sm hover:shadow-md transition-shadow border border-gray-200">
@@ -19,7 +38,7 @@ export default function EquipmentCard({ equipment, onEdit, onDelete }: Equipment
           {equipment.picture ? (
             <img
               src={equipment.picture}
-              alt={equipment.name}
+              alt={displayName}
               className="w-full h-full object-cover"
             />
           ) : IconComponent ? (
@@ -30,7 +49,7 @@ export default function EquipmentCard({ equipment, onEdit, onDelete }: Equipment
         </div>
 
         <div className="flex-1 min-w-0">
-          <h3 className="text-xl font-bold text-gray-800 mb-1">{equipment.name}</h3>
+          <h3 className="text-xl font-bold text-gray-800 mb-1">{displayName}</h3>
           {equipment.descr && (
             <p className="text-gray-600 text-sm line-clamp-1 mb-2">{equipment.descr}</p>
           )}
