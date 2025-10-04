@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
-import { Plus, RefreshCw, CreditCard as Edit, Trash2, FileText, CheckCircle, Circle } from 'lucide-react';
+import { Plus, RefreshCw } from 'lucide-react';
 import { supabase } from '../lib/supabase';
+import ArticleCard from '../components/ArticleCard';
 
 type Article = {
   id: string;
@@ -124,7 +125,7 @@ export default function ArticlesPage() {
   const handleCancel = () => {
     setShowForm(false);
     setEditingArticle(undefined);
-    setFormData({ title: '', content: '', category_id: '', published: false });
+    setFormData({ title: '', content: '', slug_id: '', published: false });
   };
 
   return (
@@ -169,47 +170,14 @@ export default function ArticlesPage() {
           </button>
         </div>
       ) : (
-        <div className="space-y-3">
+        <div className="space-y-4">
           {articles.map((article) => (
-            <div
+            <ArticleCard
               key={article.id}
-              className="bg-white rounded-lg shadow-sm hover:shadow-md transition-shadow border border-gray-200"
-            >
-              <div className="flex items-center gap-6 p-4">
-                <div className="w-12 h-12 bg-gradient-to-br from-orange-50 to-yellow-50 rounded-lg flex items-center justify-center flex-shrink-0">
-                  <FileText size={24} className="text-orange-600" />
-                </div>
-
-                <div className="flex-1 min-w-0">
-                  <div className="flex items-center gap-2 mb-1">
-                    <h3 className="text-xl font-bold text-gray-800">{article.title}</h3>
-                    {article.published ? (
-                      <CheckCircle size={18} className="text-green-600" />
-                    ) : (
-                      <Circle size={18} className="text-gray-400" />
-                    )}
-                  </div>
-                  {article.content && (
-                    <p className="text-sm text-gray-600 line-clamp-1">{article.content}</p>
-                  )}
-                </div>
-
-                <div className="flex gap-2 flex-shrink-0">
-                  <button
-                    onClick={() => handleEdit(article)}
-                    className="flex items-center justify-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
-                  >
-                    <Edit size={16} />
-                  </button>
-                  <button
-                    onClick={() => handleDelete(article.id)}
-                    className="flex items-center justify-center px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors"
-                  >
-                    <Trash2 size={16} />
-                  </button>
-                </div>
-              </div>
-            </div>
+              article={article}
+              onEdit={handleEdit}
+              onDelete={handleDelete}
+            />
           ))}
         </div>
       )}
@@ -253,17 +221,17 @@ export default function ArticlesPage() {
 
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-1">
-                  Category
+                  Slug
                 </label>
                 <select
-                  value={formData.category_id}
-                  onChange={(e) => setFormData({ ...formData, category_id: e.target.value })}
+                  value={formData.slug_id}
+                  onChange={(e) => setFormData({ ...formData, slug_id: e.target.value })}
                   className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                 >
-                  <option value="">No category</option>
-                  {categories.map((category) => (
-                    <option key={category.id} value={category.id}>
-                      {category.name}
+                  <option value="">No slug</option>
+                  {slugs.map((slug) => (
+                    <option key={slug.id} value={slug.id}>
+                      {slug.title} (/{slug.slug})
                     </option>
                   ))}
                 </select>

@@ -15,6 +15,7 @@ export default function EquipmentForm({ equipment, onSubmit, onCancel }: Equipme
     icon: '',
     inputs: 0,
     outputs: 0,
+    picture: '',
     category_id: '',
     tags: [] as Tag[],
   });
@@ -34,6 +35,7 @@ export default function EquipmentForm({ equipment, onSubmit, onCancel }: Equipme
         icon: equipment.icon || '',
         inputs: equipment.inputs,
         outputs: equipment.outputs,
+        picture: equipment.picture || '',
         category_id: equipment.category_id || '',
         tags: equipment.tags || [],
       });
@@ -81,6 +83,17 @@ export default function EquipmentForm({ equipment, onSubmit, onCancel }: Equipme
         ...formData,
         tags: [...formData.tags, tag],
       });
+    }
+  };
+
+  const handlePictureChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        setFormData({ ...formData, picture: reader.result as string });
+      };
+      reader.readAsDataURL(file);
     }
   };
 
@@ -141,6 +154,27 @@ export default function EquipmentForm({ equipment, onSubmit, onCancel }: Equipme
             <p className="text-xs text-gray-500 mt-1">
               Browse icons at <a href="https://lucide.dev/icons" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">lucide.dev/icons</a>
             </p>
+          </div>
+
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-1">
+              Picture
+            </label>
+            <input
+              type="file"
+              accept="image/*"
+              onChange={handlePictureChange}
+              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+            />
+            {formData.picture && (
+              <div className="mt-2">
+                <img
+                  src={formData.picture}
+                  alt="Preview"
+                  className="w-32 h-32 object-cover rounded-lg border border-gray-300"
+                />
+              </div>
+            )}
           </div>
 
           <div>

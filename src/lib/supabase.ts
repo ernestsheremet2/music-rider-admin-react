@@ -32,6 +32,7 @@ export type Equipment = {
   icon: string | null;
   inputs: number;
   outputs: number;
+  picture: string | null;
   category_id: string;
   category?: Category;
   created_at: string;

@@ -15,8 +15,14 @@ export default function EquipmentCard({ equipment, onEdit, onDelete }: Equipment
   return (
     <div className="bg-white rounded-lg shadow-sm hover:shadow-md transition-shadow border border-gray-200">
       <div className="flex items-center gap-6 p-4">
-        <div className="w-20 h-20 bg-gradient-to-br from-blue-50 to-gray-50 rounded-lg flex items-center justify-center flex-shrink-0">
-          {IconComponent ? (
+        <div className="w-20 h-20 bg-gradient-to-br from-blue-50 to-gray-50 rounded-lg flex items-center justify-center flex-shrink-0 overflow-hidden">
+          {equipment.picture ? (
+            <img
+              src={equipment.picture}
+              alt={equipment.name}
+              className="w-full h-full object-cover"
+            />
+          ) : IconComponent ? (
             <IconComponent size={40} className="text-blue-600" strokeWidth={1.5} />
           ) : (
             <Icons.Box size={40} className="text-gray-400" strokeWidth={1.5} />
