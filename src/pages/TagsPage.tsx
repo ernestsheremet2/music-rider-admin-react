@@ -114,7 +114,7 @@ export default function TagsPage() {
             </button>
           </div>
         </div>
-        <p className="text-gray-600">Manage content tags</p>
+        <p className="text-gray-600">Manage equipment tags</p>
       </div>
 
       {loading ? (

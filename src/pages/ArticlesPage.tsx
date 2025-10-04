@@ -106,9 +106,12 @@ export default function ArticlesPage() {
       category_id: article.category_id || '',
       published: article.published,
     });
+    setShowForm(true);
   };
 
   const handleDelete = async (id: string) => {
+    if (!confirm('Are you sure you want to delete this article?')) return;
+
     const { error } = await supabase.from('articles').delete().eq('id', id);
     if (error) {
       console.error('Error deleting article:', error);
