@@ -173,6 +173,7 @@ export default function EquipmentForm({ equipment, onSubmit, onCancel }: Equipme
             />
           </div>
 
+          <div className="grid grid-cols-2 gap-4">
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">
               Icon Name
@@ -215,6 +216,7 @@ export default function EquipmentForm({ equipment, onSubmit, onCancel }: Equipme
                 </button>
               </div>
             )}
+          </div>
           </div>
 
           <div className="grid grid-cols-2 gap-4">
