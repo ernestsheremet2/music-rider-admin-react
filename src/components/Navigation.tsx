@@ -1,4 +1,4 @@
-import { Package, Tags, Folder, FileText, Globe } from 'lucide-react';
+import { Package, Tags, Folder, FileText, Globe, User } from 'lucide-react';
 import { NavLink } from 'react-router-dom';
 
 const navItems = [
@@ -39,6 +39,24 @@ export default function Navigation() {
             </NavLink>
           );
         })}
+      </div>
+
+      <div className="py-4 border-t border-gray-800">
+        <NavLink
+          to="/profile"
+          className={({ isActive }) => `w-full flex items-center gap-3 px-6 py-3 text-left transition-colors rounded-lg ${
+            isActive
+              ? 'bg-blue-900 text-blue-300 border-r-4 border-blue-500'
+              : 'text-gray-300 hover:bg-gray-800 hover:text-white'
+          }`}
+        >
+          {({ isActive }) => (
+            <>
+              <User size={20} className={isActive ? 'text-blue-300' : 'text-gray-400'} />
+              <span className="font-medium">Profile</span>
+            </>
+          )}
+        </NavLink>
       </div>
     </nav>
   );
