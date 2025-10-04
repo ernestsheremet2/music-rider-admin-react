@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { X } from 'lucide-react';
 import { supabase, Equipment, Tag, Category } from '../lib/supabase';
+import { Locale, LocaleLabels } from '../lib/locales';
 
 type EquipmentFormProps = {
   equipment?: Equipment;
@@ -29,8 +30,32 @@ export default function EquipmentForm({ equipment, onSubmit, onCancel }: Equipme
 
   useEffect(() => {
     if (equipment) {
+      // Handle both old string format and new localized object format
+      const getNameData = () => {
+        if (typeof equipment.name === 'string') {
+          return {
+            [Locale.English]: equipment.name,
+            [Locale.Russian]: equipment.name,
+          };
+        }
+        
+        // If it's already an object, ensure it has all required locales
+        if (equipment.name && typeof equipment.name === 'object') {
+          return {
+            [Locale.English]: equipment.name[Locale.English] || '',
+            [Locale.Russian]: equipment.name[Locale.Russian] || '',
+          };
+        }
+        
+        // Fallback to empty strings
+        return {
+          [Locale.English]: '',
+          [Locale.Russian]: '',
+        };
+      };
+
       setFormData({
-        name: equipment.name,
+        name: getNameData(),
         descr: equipment.descr || '',
         icon: equipment.icon || '',
         inputs: equipment.inputs,
@@ -117,14 +142,26 @@ export default function EquipmentForm({ equipment, onSubmit, onCancel }: Equipme
             <label className="block text-sm font-medium text-gray-700 mb-1">
               Equipment Name *
             </label>
-            <input
-              type="text"
-              required
-              value={formData.name}
-              onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-              placeholder="Enter equipment name"
-            />
+            <div className="space-y-3">
+              {Object.values(Locale).map((locale) => (
+                <div key={locale}>
+                  <label className="block text-xs font-medium text-gray-600 mb-1">
+                    {LocaleLabels[locale]}
+                  </label>
+                   <input
+                     type="text"
+                     required={locale === Locale.English}
+                     value={formData.name[locale] || ''}
+                     onChange={(e) => setFormData({ 
+                       ...formData, 
+                       name: { ...formData.name, [locale]: e.target.value }
+                     })}
+                     className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                     placeholder={`Enter equipment name in ${LocaleLabels[locale]}`}
+                   />
+                </div>
+              ))}
+            </div>
           </div>
 
           <div>
