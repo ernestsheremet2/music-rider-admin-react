@@ -4,7 +4,7 @@ type Article = {
   id: string;
   title: string;
   content: string;
-  slug_id: string | null;
+  category_id: string | null;
   published: boolean;
   created_at: string;
   updated_at: string;
