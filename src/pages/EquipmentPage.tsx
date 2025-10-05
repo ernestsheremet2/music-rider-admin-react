@@ -161,17 +161,34 @@ export default function EquipmentPage() {
       return;
     }
 
-    await supabase
+    // Delete existing tags first and wait for completion
+    const { error: deleteError } = await supabase
       .from('equipment_tags')
       .delete()
       .eq('equipment_id', editingEquipment.id);
 
+    if (deleteError) {
+      console.error('Error deleting existing tags:', deleteError);
+      alert('Failed to update equipment tags');
+      return;
+    }
+
+    // Only insert new tags if delete was successful and we have tags to insert
     if (tags && tags.length > 0) {
-      const equipmentTags = tags.map((tag: Tag) => ({
+      const uniqueTags = Array.from(new Set(tags.map(t => t.id))).map(tagId => ({
         equipment_id: editingEquipment.id,
-        tag_id: tag.id,
+        tag_id: tagId,
       }));
-      await supabase.from('equipment_tags').insert(equipmentTags);
+
+      const { error: insertError } = await supabase
+        .from('equipment_tags')
+        .insert(uniqueTags);
+
+      if (insertError) {
+        console.error('Error inserting new tags:', insertError);
+        alert('Failed to update equipment tags');
+        return;
+      }
     }
 
     setShowForm(false);

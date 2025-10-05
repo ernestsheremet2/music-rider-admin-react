@@ -30,6 +30,8 @@ export default function EquipmentForm({ equipment, onSubmit, onCancel }: Equipme
   const [pictureUrl, setPictureUrl] = useState('');
   const [pictureMode, setPictureMode] = useState<'file' | 'url'>('file');
 
+  console.log(formData);
+
   useEffect(() => {
     fetchTags();
     fetchCategories();
