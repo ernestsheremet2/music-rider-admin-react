@@ -25,6 +25,7 @@ export default function EquipmentForm({ equipment, onSubmit, onCancel }: Equipme
   });
   const [availableTags, setAvailableTags] = useState<Tag[]>([]);
   const [availableCategories, setAvailableCategories] = useState<Category[]>([]);
+  const [pictureMode, setPictureMode] = useState();
 
   useEffect(() => {
     fetchTags();
