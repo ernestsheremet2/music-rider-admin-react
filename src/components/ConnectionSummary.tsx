@@ -1,4 +1,4 @@
-import { ConnectionType } from '../lib/types/ConnectionType';
+import { ConnectionType, ConnectionTypeLabels } from '../lib/types/ConnectionType';
 
 type ConnectionSummaryProps = {
   connections: Record<ConnectionType, number>;
@@ -11,9 +11,9 @@ export default function ConnectionSummary({ connections, className = '' }: Conne
   const connectionCounts = Object.entries(connections)
     .filter(([_, count]) => count > 0)
     .reduce((acc, [type, count]) => {
-      acc[type] = count;
+      acc[type as ConnectionType] = count;
       return acc;
-    }, {} as Record<string, number>);
+    }, {} as Record<ConnectionType, number>);
 
   if (totalConnections === 0) {
     return <span className={`text-gray-500 ${className}`}>None</span>;
@@ -23,7 +23,7 @@ export default function ConnectionSummary({ connections, className = '' }: Conne
     <div className={`space-y-1 ${className}`}>
       {Object.entries(connectionCounts).map(([type, count]) => (
         <div key={type} className="flex items-center gap-1 text-sm">
-          <span className="font-medium capitalize">{type}:</span>
+          <span className="font-medium">{ConnectionTypeLabels[type as ConnectionType]}:</span>
           <span className="text-gray-600">{count}</span>
         </div>
       ))}

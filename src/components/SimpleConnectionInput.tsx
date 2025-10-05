@@ -65,34 +65,47 @@ export default function SimpleConnectionInput({ label, connections, onChange }: 
 
       {/* Add new connection */}
       {availableTypes.length > 0 && (
-        <div className="flex items-center gap-2 mt-2">
-          <select
-            value={selectedType}
-            onChange={(e) => setSelectedType(e.target.value as ConnectionType)}
-            className="flex-1 px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent text-sm"
-          >
-            <option value="">Select connection type</option>
-            {availableTypes.map(type => (
-              <option key={type} value={type}>
-                {ConnectionTypeLabels[type]}
-              </option>
-            ))}
-          </select>
-          <input
-            type="number"
-            min="1"
-            value={quantity}
-            onChange={(e) => setQuantity(Math.max(1, parseInt(e.target.value) || 1))}
-            className="w-20 px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent text-sm"
-          />
-          <button
-            type="button"
-            onClick={handleAdd}
-            disabled={!selectedType}
-            className="w-10 h-10 flex items-center justify-center bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
-          >
-            <Plus size={18} />
-          </button>
+        <div className="mt-4 bg-blue-50 p-3 rounded-xl border border-blue-100">
+          <div className="flex items-center gap-2 mb-2">
+            <Plus size={16} className="text-blue-500" />
+            <span className="text-sm font-medium text-blue-700">Add new connection</span>
+          </div>
+          <div className="flex items-center gap-2">
+            <div className="flex-1">
+              <select
+                value={selectedType}
+                onChange={(e) => setSelectedType(e.target.value as ConnectionType)}
+                className="w-full px-3 py-2 bg-white border border-blue-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent text-sm shadow-sm hover:border-blue-300 transition-colors"
+              >
+                <option value="">Connection</option>
+                {availableTypes.map(type => (
+                  <option key={type} value={type}>
+                    {ConnectionTypeLabels[type]}
+                  </option>
+                ))}
+              </select>
+            </div>
+            
+            <div className="w-16">
+              <input
+                type="number"
+                min="1"
+                defaultValue={quantity}
+                onChange={(e) => setQuantity(Math.max(1, parseInt(e.target.value) || 1))}
+                className="w-full px-3 py-2 bg-white border border-blue-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent text-sm shadow-sm hover:border-blue-300 transition-colors"
+                placeholder="Count"
+              />
+            </div>
+
+            <button
+              type="button"
+              onClick={handleAdd}
+              disabled={!selectedType}
+              className="w-10 h-10 flex items-center justify-center bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-all disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-blue-600 shadow-sm hover:shadow-md"
+            >
+              <Plus size={20} className="transform group-hover:scale-110 transition-transform" />
+            </button>
+          </div>
         </div>
       )}
     </div>

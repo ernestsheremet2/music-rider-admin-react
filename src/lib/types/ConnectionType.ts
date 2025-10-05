@@ -8,6 +8,6 @@ export enum ConnectionType {
 export const ConnectionTypeLabels: Record<ConnectionType, string> = {
   [ConnectionType.XLR]: 'XLR',
   [ConnectionType.JACK]: 'Jack',
-  [ConnectionType.MINI_JACK]: 'Mini-Jack',
+  [ConnectionType.MINI_JACK]: 'mini Jack',
   [ConnectionType.RCA]: 'RCA'
 };
