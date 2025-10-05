@@ -128,8 +128,15 @@ export default function EquipmentForm({ equipment, onSubmit, onCancel }: Equipme
 
   const handlePictureUrlSet = () => {
     if (pictureUrl.trim()) {
-      setFormData({ ...formData, picture: pictureUrl });
-      setPictureUrl('');
+      fetch(pictureUrl)
+        .then(response => response.blob())
+        .then(blob => {
+          const reader = new FileReader();
+          reader.onloadend = () => {
+            setFormData({ ...formData, picture: reader.result as string });
+          };
+          reader.readAsDataURL(blob);
+        })
     }
   };
 
@@ -222,6 +229,7 @@ export default function EquipmentForm({ equipment, onSubmit, onCancel }: Equipme
                 >
                   Upload File
                 </button>
+
                 <button
                   type="button"
                   onClick={() => setPictureMode('url')}

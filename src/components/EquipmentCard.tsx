@@ -1,8 +1,8 @@
-import { CreditCard as Edit, Trash2, ArrowRightCircle, ArrowLeftCircle } from 'lucide-react';
 import * as Icons from 'lucide-react';
-import { Equipment } from '../lib/supabase';
+import { ArrowLeftCircle, ArrowRightCircle, Pencil as Edit, Trash2 } from 'lucide-react';
 import { useLocale } from '../lib/locale-context';
 import { localizedContent } from '../lib/locales';
+import { Equipment } from '../lib/supabase';
 
 type EquipmentCardProps = {
   equipment: Equipment;
@@ -18,6 +18,7 @@ export default function EquipmentCard({ equipment, onEdit, onDelete }: Equipment
 
   const getDisplayName = () => {    
     const localizedName = localizedContent(equipment.name, locale);
+
     if (localizedName) {
       return localizedName;
     }
@@ -27,7 +28,7 @@ export default function EquipmentCard({ equipment, onEdit, onDelete }: Equipment
   const displayName = getDisplayName();
 
   return (
-    <div className="bg-white rounded-lg shadow-sm hover:shadow-md transition-shadow border border-gray-200">
+    <div className="bg-white rounded-lg shadow-sm hover:shadow-md transition-shadow border border-gray-200 h-fit">
       <div className="flex items-center gap-6 p-4">
         <div className="w-20 h-20 bg-gradient-to-br from-blue-50 to-gray-50 rounded-lg flex items-center justify-center flex-shrink-0 overflow-hidden">
           {equipment.picture ? (

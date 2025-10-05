@@ -17,5 +17,5 @@ export const localizedContent = <T>(
   content: Record<Locale, T>,
   locale: Locale = getDefaultLocale()
 ): T => {
-  return content[locale] ?? content[Locale.English];
+  return content[locale] || content[Locale.English];
 };
