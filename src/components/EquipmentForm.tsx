@@ -1,5 +1,7 @@
 import { useState, useEffect } from 'react';
 import { X } from 'lucide-react';
+import { ConnectionType } from '../lib/types/ConnectionType';
+import ConnectionInput from './ConnectionInput';
 import { supabase, Equipment, Tag, Category } from '../lib/supabase';
 import { Locale, LocaleLabels } from '../lib/locales';
 
@@ -17,8 +19,8 @@ export default function EquipmentForm({ equipment, onSubmit, onCancel }: Equipme
     },
     descr: '',
     icon: '',
-    inputs: 0,
-    outputs: 0,
+    inputs: Object.values(ConnectionType).reduce((acc, type) => ({ ...acc, [type]: 0 }), {} as Record<ConnectionType, number>),
+    outputs: Object.values(ConnectionType).reduce((acc, type) => ({ ...acc, [type]: 0 }), {} as Record<ConnectionType, number>),
     picture: '',
     category_id: '',
     tags: [] as Tag[],
@@ -289,31 +291,16 @@ export default function EquipmentForm({ equipment, onSubmit, onCancel }: Equipme
           </div>
 
           <div className="grid grid-cols-2 gap-4">
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">
-                Inputs
-              </label>
-              <input
-                type="number"
-                min="0"
-                value={formData.inputs}
-                onChange={(e) => setFormData({ ...formData, inputs: parseInt(e.target.value) || 0 })}
-                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-              />
-            </div>
-
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">
-                Outputs
-              </label>
-              <input
-                type="number"
-                min="0"
-                value={formData.outputs}
-                onChange={(e) => setFormData({ ...formData, outputs: parseInt(e.target.value) || 0 })}
-                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-              />
-            </div>
+            <ConnectionInput
+              label="Inputs"
+              connections={formData.inputs}
+              onChange={(inputs) => setFormData({ ...formData, inputs })}
+            />
+            <ConnectionInput
+              label="Outputs"
+              connections={formData.outputs}
+              onChange={(outputs) => setFormData({ ...formData, outputs })}
+            />
           </div>
 
           <div>

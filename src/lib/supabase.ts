@@ -27,28 +27,17 @@ export type Article = {
   updated_at: string;
 };
 
-export type EquipmentConnection = {
-  id: string;
-  equipment_id: string;
-  type: ConnectionType;
-  is_input: boolean;
-  quantity: number;
-  created_at: string;
-  updated_at: string;
-};
-
 export type Equipment = {
   id: string;
   name: Record<Locale, string>;
   descr: string | null;
   icon: string | null;
-  inputs: number;
-  outputs: number;
+  inputs: Record<ConnectionType, number>;
+  outputs: Record<ConnectionType, number>;
   picture: string | null;
   category_id: string;
   category?: Category;
   created_at: string;
   updated_at: string;
   tags?: Tag[];
-  connections?: EquipmentConnection[];
 };

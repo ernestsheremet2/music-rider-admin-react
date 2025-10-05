@@ -2,6 +2,7 @@ import * as Icons from 'lucide-react';
 import { ArrowLeftCircle, ArrowRightCircle, Pencil as Edit, Trash2 } from 'lucide-react';
 import { useLocale } from '../lib/locale-context';
 import { localizedContent } from '../lib/locales';
+import ConnectionSummary from './ConnectionSummary';
 import { Equipment } from '../lib/supabase';
 
 type EquipmentCardProps = {
@@ -63,16 +64,20 @@ export default function EquipmentCard({ equipment, onEdit, onDelete }: Equipment
           )}
         </div>
 
-          <div className="flex flex-col gap-2 flex-shrink-0">
-            <div className="flex items-center gap-2">
-              <ArrowRightCircle size={18} className="text-green-600" />
-                  <span className="font-medium text-gray-700">{equipment.inputs}</span>
-                  <span className="text-gray-500 text-sm">in</span>
+          <div className="flex flex-col gap-3 flex-shrink-0 min-w-[120px]">
+            <div className="flex items-start gap-2">
+              <ArrowRightCircle size={18} className="text-green-600 mt-0.5 flex-shrink-0" />
+              <div>
+                <span className="text-gray-500 text-sm block mb-1">Inputs</span>
+                <ConnectionSummary connections={equipment.inputs} />
+              </div>
             </div>
-            <div className="flex items-center gap-2">
-              <ArrowLeftCircle size={18} className="text-blue-600" />
-                  <span className="font-medium text-gray-700">{equipment.outputs}</span>
-                  <span className="text-gray-500 text-sm">out</span>
+            <div className="flex items-start gap-2">
+              <ArrowLeftCircle size={18} className="text-blue-600 mt-0.5 flex-shrink-0" />
+              <div>
+                <span className="text-gray-500 text-sm block mb-1">Outputs</span>
+                <ConnectionSummary connections={equipment.outputs} />
+              </div>
             </div>
           </div>        <div className="flex gap-2 flex-shrink-0">
           <button

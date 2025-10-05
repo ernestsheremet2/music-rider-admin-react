@@ -1,12 +1,12 @@
 export enum ConnectionType {
-  XLR_MALE = 'XLR_MALE',
-  XLR_FEMALE = 'XLR_FEMALE',
-  JACK_MALE = 'JACK_MALE',
-  JACK_FEMALE = 'JACK_FEMALE',
-  MINI_JACK_MALE = 'MINI_JACK_MALE',
-  MINI_JACK_FEMALE = 'MINI_JACK_FEMALE',
-  RCA_MALE = 'RCA_MALE',
-  RCA_FEMALE = 'RCA_FEMALE'
+  XLR_MALE = 'xlrMale',
+  XLR_FEMALE = 'xlrFemale',
+  JACK_MALE = 'jackMale',
+  JACK_FEMALE = 'jackFemale',
+  MINI_JACK_MALE = 'miniJackMale',
+  MINI_JACK_FEMALE = 'miniJackFemale',
+  RCA_MALE = 'rcaMale',
+  RCA_FEMALE = 'rcaFemale'
 }
 
 export const ConnectionTypeLabels: Record<ConnectionType, string> = {

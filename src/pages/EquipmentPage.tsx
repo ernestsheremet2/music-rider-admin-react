@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { Plus, RefreshCw, Search } from 'lucide-react';
 import { supabase, Equipment, Tag, Category } from '../lib/supabase';
 import { useLocale } from '../lib/locale-context';
-import { localizedContent, Locale } from '../lib/locales';
+import { localizedContent } from '../lib/locales';
 
 type CategoryWithCount = Category & { count: number };
 import EquipmentCard from '../components/EquipmentCard';
