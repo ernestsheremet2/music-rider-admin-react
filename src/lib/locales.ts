@@ -13,9 +13,27 @@ export const getDefaultLocale = (): Locale => {
   return browserLocale ?? Locale.English;
 };
 
-export const localizedContent = <T>(
-  content: Record<Locale, T>,
-  locale: Locale = getDefaultLocale()
-): T => {
-  return content[locale] || content[Locale.English];
+export type LocalizedContent = {
+  [key in Locale]?: string;
+} | string;
+
+export const localizedContent = (content: LocalizedContent | null | undefined, locale: Locale): string => {
+  if (!content) return '';
+
+  if (typeof content === 'string') {
+    return content;
+  }
+
+  // Try requested locale
+  if (content[locale]) {
+    return content[locale]!;
+  }
+
+  // Fallback to English
+  if (content[Locale.English]) {
+    return content[Locale.English]!;
+  }
+
+  // If no valid content found, return empty string
+  return '';
 };

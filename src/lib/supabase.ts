@@ -1,5 +1,6 @@
 import { createClient } from '@supabase/supabase-js';
 import { Locale } from './locales';
+import { ConnectionType } from './types/ConnectionType';
 
 const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
 const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
@@ -26,6 +27,16 @@ export type Article = {
   updated_at: string;
 };
 
+export type EquipmentConnection = {
+  id: string;
+  equipment_id: string;
+  type: ConnectionType;
+  is_input: boolean;
+  quantity: number;
+  created_at: string;
+  updated_at: string;
+};
+
 export type Equipment = {
   id: string;
   name: Record<Locale, string>;
@@ -39,4 +50,5 @@ export type Equipment = {
   created_at: string;
   updated_at: string;
   tags?: Tag[];
+  connections?: EquipmentConnection[];
 };

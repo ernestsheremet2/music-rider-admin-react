@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Plus, RefreshCw } from 'lucide-react';
+import { Plus, RefreshCw, Search } from 'lucide-react';
 import { supabase, Equipment, Tag, Category } from '../lib/supabase';
 import { useLocale } from '../lib/locale-context';
 import { localizedContent, Locale } from '../lib/locales';
@@ -13,6 +13,7 @@ export default function EquipmentPage() {
   const [equipment, setEquipment] = useState<Equipment[]>([]);
   const [categories, setCategories] = useState<CategoryWithCount[]>([]);
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
+  const [searchQuery, setSearchQuery] = useState<string>('');
   const [loading, setLoading] = useState(true);
   const [showForm, setShowForm] = useState(false);
   const [editingEquipment, setEditingEquipment] = useState<Equipment | undefined>();
@@ -85,44 +86,38 @@ export default function EquipmentPage() {
       })
     );
 
+    let filteredEquipment = equipmentWithTags;
+
+    // Apply search filter if query exists
+    if (searchQuery) {
+      filteredEquipment = equipmentWithTags.filter((eq) => {
+        const name = localizedContent(eq.name, locale);
+        const description = localizedContent(eq.description, locale);
+
+        const searchLower = searchQuery.toLowerCase();
+        return name.toLowerCase().includes(searchLower) ||
+               description.toLowerCase().includes(searchLower) ||
+               eq.tags.some(tag => tag.name.toLowerCase().includes(searchLower));
+      });
+    }
+
     // Sort by localized name
-    equipmentWithTags.sort((a, b) => {
-      // Handle both old string format and new localized object format
-      const getDisplayName = (equipment: Equipment) => {
-        if (typeof equipment.name === 'string') {
-          return equipment.name;
-        }
-        
-        // Use improved localizedContent function
-        const localizedName = localizedContent(equipment.name, locale);
-        if (localizedName) {
-          return localizedName;
-        }
-        
-        // Fallback to English
-        const englishName = localizedContent(equipment.name, Locale.English);
-        if (englishName) {
-          return englishName;
-        }
-        
-        return '';
-      };
-      
-      const nameA = getDisplayName(a);
-      const nameB = getDisplayName(b);
+    filteredEquipment.sort((a, b) => {
+      const nameA = localizedContent(a.name, locale);
+      const nameB = localizedContent(b.name, locale);
       return nameA.localeCompare(nameB);
     });
 
-    setEquipment(equipmentWithTags);
+    setEquipment(filteredEquipment);
     setLoading(false);
-  }, [selectedCategory, locale]);
+  }, [selectedCategory, searchQuery, locale]);
 
   useEffect(() => {
-    fetchCategories();
+    void fetchCategories();
   }, []);
 
   useEffect(() => {
-    fetchEquipment();
+    void fetchEquipment();
   }, [fetchEquipment]);
 
   const handleCreate = async (data: Omit<Equipment, 'id' | 'created_at' | 'updated_at'>) => {
@@ -148,7 +143,7 @@ export default function EquipmentPage() {
     }
 
     setShowForm(false);
-    fetchEquipment();
+    void fetchEquipment();
   };
 
   const handleUpdate = async (data: Omit<Equipment, 'id' | 'created_at' | 'updated_at'>) => {
@@ -181,7 +176,7 @@ export default function EquipmentPage() {
 
     setShowForm(false);
     setEditingEquipment(undefined);
-    fetchEquipment();
+    void fetchEquipment();
   };
 
   const handleDelete = async (id: string) => {
@@ -193,7 +188,7 @@ export default function EquipmentPage() {
       console.error('Error deleting equipment:', error);
       alert('Failed to delete equipment');
     } else {
-      fetchEquipment();
+      void fetchEquipment();
     }
   };
 
@@ -233,32 +228,45 @@ export default function EquipmentPage() {
         <p className="text-gray-600">Manage your equipment inventory</p>
       </div>
 
-      <div className="flex gap-2 overflow-x-auto pb-4 mb-6 -mx-2 px-2">
-        <button
-          onClick={() => setSelectedCategory('all')}
-          className={`px-4 py-2 rounded-full whitespace-nowrap transition-colors ${
-            selectedCategory === 'all'
-              ? 'bg-blue-600 text-white shadow-md'
-              : 'bg-blue-50 text-blue-600 hover:bg-blue-100 border border-blue-100'
-          }`}
-        >
-          All Equipment
-          <span className="ml-2 text-xs opacity-75">({categories.reduce((sum, cat) => sum + cat.count, 0)})</span>
-        </button>
-        {categories.map((category) => (
+      <div className="flex flex-col gap-4 mb-6">
+        <div className="flex gap-2 overflow-x-auto pb-4 -mx-2 px-2">
           <button
-            key={category.id}
-            onClick={() => setSelectedCategory(category.id)}
+            onClick={() => setSelectedCategory('all')}
             className={`px-4 py-2 rounded-full whitespace-nowrap transition-colors ${
-              selectedCategory === category.id
+              selectedCategory === 'all'
                 ? 'bg-blue-600 text-white shadow-md'
                 : 'bg-blue-50 text-blue-600 hover:bg-blue-100 border border-blue-100'
             }`}
           >
-            {category.name}
-            <span className="ml-2 text-xs opacity-75">({category.count})</span>
+            All Equipment
+            <span className="ml-2 text-xs opacity-75">({categories.reduce((sum, cat) => sum + cat.count, 0)})</span>
           </button>
-        ))}        
+          {categories.map((category) => (
+            <button
+              key={category.id}
+              onClick={() => setSelectedCategory(category.id)}
+              className={`px-4 py-2 rounded-full whitespace-nowrap transition-colors ${
+                selectedCategory === category.id
+                  ? 'bg-blue-600 text-white shadow-md'
+                  : 'bg-blue-50 text-blue-600 hover:bg-blue-100 border border-blue-100'
+              }`}
+            >
+              {category.name}
+              <span className="ml-2 text-xs opacity-75">({category.count})</span>
+            </button>
+          ))}
+        </div>
+
+        <div className="relative">
+          <input
+            type="text"
+            placeholder="Search equipment..."
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            className="w-full px-4 py-2 pl-10 rounded-lg border border-gray-300 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none"
+          />
+          <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" size={20} />
+        </div>
       </div>
 
       {loading ? (
