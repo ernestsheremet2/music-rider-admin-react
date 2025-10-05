@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { X } from 'lucide-react';
 import { ConnectionType } from '../lib/types/ConnectionType';
-import ConnectionInput from './ConnectionInput';
+import SimpleConnectionInput from './SimpleConnectionInput';
 import { supabase, Equipment, Tag, Category } from '../lib/supabase';
 import { Locale, LocaleLabels } from '../lib/locales';
 
@@ -291,12 +291,12 @@ export default function EquipmentForm({ equipment, onSubmit, onCancel }: Equipme
           </div>
 
           <div className="grid grid-cols-2 gap-4">
-            <ConnectionInput
+            <SimpleConnectionInput
               label="Inputs"
               connections={formData.inputs}
               onChange={(inputs) => setFormData({ ...formData, inputs })}
             />
-            <ConnectionInput
+            <SimpleConnectionInput
               label="Outputs"
               connections={formData.outputs}
               onChange={(outputs) => setFormData({ ...formData, outputs })}
