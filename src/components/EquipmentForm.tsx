@@ -43,7 +43,7 @@ export default function EquipmentForm({ equipment, onSubmit, onCancel }: Equipme
             [Locale.Russian]: equipment.name[Locale.Russian] || '',
           };
         }
-        
+
         // Fallback to empty strings
         return {
           [Locale.English]: '',
@@ -160,17 +160,17 @@ export default function EquipmentForm({ equipment, onSubmit, onCancel }: Equipme
                   <label className="block text-xs font-medium text-gray-600 mb-1">
                     {LocaleLabels[locale]}
                   </label>
-                   <input
-                     type="text"
-                     required={locale === Locale.English}
-                     value={formData.name[locale] || ''}
-                     onChange={(e) => setFormData({ 
-                       ...formData, 
-                       name: { ...formData.name, [locale]: e.target.value }
-                     })}
-                     className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                     placeholder={`Enter equipment name in ${LocaleLabels[locale]}`}
-                   />
+                  <input
+                    type="text"
+                    required={locale === Locale.English}
+                    value={formData.name[locale] || ''}
+                    onChange={(e) => setFormData({
+                      ...formData,
+                      name: { ...formData.name, [locale]: e.target.value }
+                    })}
+                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                    placeholder={`Enter equipment name in ${LocaleLabels[locale]}`}
+                  />
                 </div>
               ))}
             </div>
@@ -190,94 +190,94 @@ export default function EquipmentForm({ equipment, onSubmit, onCancel }: Equipme
           </div>
 
           <div className="grid grid-cols-2 gap-4">
-          <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
-              Icon Name
-            </label>
-            <input
-              type="text"
-              value={formData.icon}
-              onChange={(e) => setFormData({ ...formData, icon: e.target.value })}
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-              placeholder="Enter lucide icon name (e.g., Monitor, Mic, Camera)"
-            />
-            <p className="text-xs text-gray-500 mt-1">
-              Browse icons at <a href="https://lucide.dev/icons" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">lucide.dev/icons</a>
-            </p>
-          </div>
-
-          <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">
-              Picture
-            </label>
-            <div className="flex gap-2 mb-2">
-              <button
-                type="button"
-                onClick={() => setPictureMode('file')}
-                className={`px-3 py-1 text-sm rounded-lg transition-colors ${
-                  pictureMode === 'file'
-                    ? 'bg-blue-600 text-white'
-                    : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
-                }`}
-              >
-                Upload File
-              </button>
-              <button
-                type="button"
-                onClick={() => setPictureMode('url')}
-                className={`px-3 py-1 text-sm rounded-lg transition-colors ${
-                  pictureMode === 'url'
-                    ? 'bg-blue-600 text-white'
-                    : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
-                }`}
-              >
-                From URL
-              </button>
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-1">
+                Icon Name
+              </label>
+              <input
+                type="text"
+                value={formData.icon}
+                onChange={(e) => setFormData({ ...formData, icon: e.target.value })}
+                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                placeholder="Enter lucide icon name (e.g., Monitor, Mic, Camera)"
+              />
+              <p className="text-xs text-gray-500 mt-1">
+                Browse icons at <a href="https://lucide.dev/icons" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">lucide.dev/icons</a>
+              </p>
             </div>
 
-            {pictureMode === 'file' ? (
-              <input
-                type="file"
-                accept="image/*"
-                onChange={handlePictureChange}
-                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-              />
-            ) : (
-              <div className="flex gap-2">
-                <input
-                  type="url"
-                  value={pictureUrl}
-                  onChange={(e) => setPictureUrl(e.target.value)}
-                  placeholder="Enter image URL"
-                  className="flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                />
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-2">
+                Picture
+              </label>
+              <div className="flex gap-2 mb-2">
                 <button
                   type="button"
-                  onClick={handlePictureUrlSet}
-                  className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
+                  onClick={() => setPictureMode('file')}
+                  className={`px-3 py-1 text-sm rounded-lg transition-colors ${
+                    pictureMode === 'file'
+                      ? 'bg-blue-600 text-white'
+                      : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                  }`}
                 >
-                  Set
+                  Upload File
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setPictureMode('url')}
+                  className={`px-3 py-1 text-sm rounded-lg transition-colors ${
+                    pictureMode === 'url'
+                      ? 'bg-blue-600 text-white'
+                      : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                  }`}
+                >
+                  From URL
                 </button>
               </div>
-            )}
 
-            {formData.picture && (
-              <div className="mt-2 relative w-fit">
-                <img
-                  src={formData.picture}
-                  alt="Preview"
-                  className="w-32 h-32 object-cover rounded-lg border border-gray-300"
+              {pictureMode === 'file' ? (
+                <input
+                  type="file"
+                  accept="image/*"
+                  onChange={handlePictureChange}
+                  className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                 />
-                <button
-                  type="button"
-                  onClick={() => setFormData({ ...formData, picture: '' })}
-                  className="absolute -top-2 -right-2 p-1 bg-red-500 text-white rounded-full hover:bg-red-600 transition-colors"
-                >
-                  <X size={16} />
-                </button>
-              </div>
-            )}
-          </div>
+              ) : (
+                <div className="flex gap-2">
+                  <input
+                    type="url"
+                    value={pictureUrl}
+                    onChange={(e) => setPictureUrl(e.target.value)}
+                    placeholder="Enter image URL"
+                    className="flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                  />
+                  <button
+                    type="button"
+                    onClick={handlePictureUrlSet}
+                    className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
+                  >
+                    Set
+                  </button>
+                </div>
+              )}
+
+              {formData.picture && (
+                <div className="mt-2 relative w-fit">
+                  <img
+                    src={formData.picture}
+                    alt="Preview"
+                    className="w-32 h-32 object-cover rounded-lg border border-gray-300"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setFormData({ ...formData, picture: '' })}
+                    className="absolute -top-2 -right-2 p-1 bg-red-500 text-white rounded-full hover:bg-red-600 transition-colors"
+                  >
+                    <X size={16} />
+                  </button>
+                </div>
+              )}
+            </div>
           </div>
 
           <div className="grid grid-cols-2 gap-4">

@@ -17,6 +17,7 @@ type Category = {
   id: string;
   name: string;
 };
+
 export default function ArticlesPage() {
   const [articles, setArticles] = useState<Article[]>([]);
   const [categories, setCategories] = useState<Category[]>([]);

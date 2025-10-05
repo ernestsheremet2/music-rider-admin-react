@@ -16,7 +16,7 @@ export default function CategoriesPage() {
   const [formName, setFormName] = useState('');
 
   useEffect(() => {
-    fetchCategories();
+    void fetchCategories();
   }, []);
 
   const fetchCategories = async () => {
@@ -51,7 +51,7 @@ export default function CategoriesPage() {
         setShowForm(false);
         setEditingCategory(undefined);
         setFormName('');
-        fetchCategories();
+        void fetchCategories();
       }
     } else {
       const { error } = await supabase.from('categories').insert([{ name: formName }]);
@@ -62,7 +62,7 @@ export default function CategoriesPage() {
       } else {
         setShowForm(false);
         setFormName('');
-        fetchCategories();
+        void fetchCategories();
       }
     }
   };
@@ -82,7 +82,7 @@ export default function CategoriesPage() {
       console.error('Error deleting category:', error);
       alert('Failed to delete category');
     } else {
-      fetchCategories();
+      void fetchCategories();
     }
   };
 
