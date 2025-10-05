@@ -25,7 +25,8 @@ export default function EquipmentForm({ equipment, onSubmit, onCancel }: Equipme
   });
   const [availableTags, setAvailableTags] = useState<Tag[]>([]);
   const [availableCategories, setAvailableCategories] = useState<Category[]>([]);
-  const [pictureMode, setPictureMode] = useState();
+  const [pictureUrl, setPictureUrl] = useState('');
+  const [pictureMode, setPictureMode] = useState<'file' | 'url'>('file');
 
   useEffect(() => {
     fetchTags();
@@ -122,6 +123,13 @@ export default function EquipmentForm({ equipment, onSubmit, onCancel }: Equipme
         setFormData({ ...formData, picture: reader.result as string });
       };
       reader.readAsDataURL(file);
+    }
+  };
+
+  const handlePictureUrlSet = () => {
+    if (pictureUrl.trim()) {
+      setFormData({ ...formData, picture: pictureUrl });
+      setPictureUrl('');
     }
   };
 

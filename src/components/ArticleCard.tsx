@@ -1,4 +1,4 @@
-import { Pencil as Edit, Trash2, FileText, CheckCircle, Circle } from 'lucide-react';
+import { CreditCard as Edit, Trash2, FileText, CheckCircle, Circle } from 'lucide-react';
 
 type Article = {
   id: string;

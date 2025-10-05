@@ -1,4 +1,4 @@
-import { Pencil as Edit, Trash2, ArrowRightCircle, ArrowLeftCircle } from 'lucide-react';
+import { CreditCard as Edit, Trash2, ArrowRightCircle, ArrowLeftCircle } from 'lucide-react';
 import * as Icons from 'lucide-react';
 import { Equipment } from '../lib/supabase';
 import { useLocale } from '../lib/locale-context';

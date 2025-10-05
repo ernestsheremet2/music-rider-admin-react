@@ -1,6 +1,6 @@
 
 import { useState, useEffect } from 'react';
-import { Plus, RefreshCw, Pencil as Edit, Trash2, Folder as CategoryIcon } from 'lucide-react';
+import { Plus, RefreshCw, CreditCard as Edit, Trash2, Folder as CategoryIcon } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 
 type Category = {
