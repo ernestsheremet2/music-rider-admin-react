@@ -1,6 +1,16 @@
 import { LocalizedString } from './localization';
 import { ConnectionInputs, ConnectionOutputs } from './connections';
 
+export enum EquipmentMarker {
+  INSTRUMENT = 'instrument',
+  DEVICE = 'device',
+  MONITOR = 'monitor',
+  SIGNAL = 'signal',
+  EXTRA = 'extra',
+  STAND = 'stand',
+  CONNECTOR = 'connector'
+}
+
 export interface Tag {
   id: string;
   name: string;
@@ -20,6 +30,7 @@ export interface Equipment {
   category_id: string;
   inputs: ConnectionInputs;
   outputs: ConnectionOutputs;
+  marker: EquipmentMarker;
   
   created_at?: string;
   updated_at?: string;

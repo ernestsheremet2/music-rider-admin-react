@@ -7,6 +7,7 @@ import {
   ConnectionInputs,
   ConnectionOutputs,
   Equipment,
+  EquipmentMarker,
   Tag,
   Category,
   LocaleLabels,
@@ -34,6 +35,7 @@ export default function EquipmentForm({ equipment, onSubmit, onCancel }: Equipme
     picture: '',
     category_id: '',
     tags: [] as Tag[],
+    marker: EquipmentMarker.EXTRA,
   });
   const [availableTags, setAvailableTags] = useState<Tag[]>([]);
   const [availableCategories, setAvailableCategories] = useState<Category[]>([]);
@@ -74,6 +76,7 @@ export default function EquipmentForm({ equipment, onSubmit, onCancel }: Equipme
         picture: equipment.picture || '',
         category_id: equipment.category_id || '',
         tags: equipment.tags || [],
+        marker: equipment.marker || EquipmentMarker.EXTRA,
       });
     }
   }, [equipment]);
@@ -334,6 +337,31 @@ export default function EquipmentForm({ equipment, onSubmit, onCancel }: Equipme
                     }`}
                   >
                     {category.name}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-2">
+              Equipment Type *
+            </label>
+            <div className="flex flex-wrap gap-2">
+              {Object.values(EquipmentMarker).map((marker) => {
+                const isSelected = formData.marker === marker;
+                return (
+                  <button
+                    key={marker}
+                    type="button"
+                    onClick={() => setFormData({ ...formData, marker })}
+                    className={`px-4 py-2 rounded-full text-sm font-medium transition-colors ${
+                      isSelected
+                        ? 'bg-blue-600 text-white'
+                        : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                    }`}
+                  >
+                    {marker.charAt(0).toUpperCase() + marker.slice(1)}
                   </button>
                 );
               })}
