@@ -1,4 +1,4 @@
-import { FileText, Folder, Globe, Package, Tags, User } from 'lucide-react';
+import { FileText, Folder, Globe, Package, Tags, User, Code } from 'lucide-react';
 import { NavLink } from 'react-router-dom';
 import { LanguageToggle } from '../components/language-toggle.tsx';
 
@@ -57,6 +57,22 @@ export default function Navigation() {
             <>
               <User size={20} className={isActive ? 'text-blue-300' : 'text-gray-400'} />
               <span className="font-medium">Profile</span>
+            </>
+          )}
+        </NavLink>
+
+        <NavLink
+          to="/develop"
+          className={({ isActive }) => `w-full flex items-center gap-3 px-6 py-3 text-left transition-colors rounded-lg ${
+            isActive
+              ? 'bg-blue-900 text-blue-300 border-r-4 border-blue-500'
+              : 'text-gray-300 hover:bg-gray-800 hover:text-white'
+          }`}
+        >
+          {({ isActive }) => (
+            <>
+              <Code size={20} className={isActive ? 'text-blue-300' : 'text-gray-400'} />
+              <span className="font-medium">Develop</span>
             </>
           )}
         </NavLink>

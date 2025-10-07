@@ -9,7 +9,7 @@
     "lint": "eslint .",
     "preview": "vite preview",
   "typecheck": "tsc --noEmit -p tsconfig.app.json",
-  "insert-equipment": "ts-node --esm src/scripts/insertEquipment.ts"
+  "insert-equipment": "ts-node --esm src/scripts/insert-equipment.ts"
 },
   "dependencies": {
     "@supabase/supabase-js": "^2.57.4",

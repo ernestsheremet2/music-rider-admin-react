@@ -6,6 +6,7 @@ import CategoriesPage from '@/pages/categories';
 import ArticlesPage from '@/pages/articles';
 import InternationalPage from '@/pages/international';
 import ProfilePage from './pages/profile-page';
+import DevelopPage from '@/pages/develop';
 import LoginPage from './pages/login-page';
 import RegisterPage from './pages/register-page';
 import { AuthProvider } from './lib/auth';
@@ -62,6 +63,7 @@ function AppRoutes() {
         <Route path="/articles" element={<ArticlesPage />} />
         <Route path="/international" element={<InternationalPage />} />
         <Route path="/profile" element={<ProfilePage />} />
+        <Route path="/develop" element={<DevelopPage />} />
       </Route>
     </Routes>
   );
