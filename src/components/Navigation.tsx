@@ -1,6 +1,6 @@
 import { FileText, Folder, Globe, Package, Tags, User } from 'lucide-react';
 import { NavLink } from 'react-router-dom';
-import { LanguageToggle } from '../components/LanguageToogle.tsx';
+import { LanguageToggle } from '../components/language-toggle.tsx';
 
 const navItems = [
   { to: '/equipment', label: 'Equipment', icon: Package },
