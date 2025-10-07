@@ -9,7 +9,6 @@ import {
   Equipment,
   EquipmentMarker,
   Tag,
-  Category,
   LocaleLabels,
   Locale
 } from '@/types';
@@ -33,12 +32,11 @@ export default function EquipmentForm({ equipment, onSubmit, onCancel }: Equipme
     inputs: Object.values(ConnectionType).reduce((acc, type) => ({ ...acc, [type]: 0 }), {} as ConnectionInputs),
     outputs: Object.values(ConnectionType).reduce((acc, type) => ({ ...acc, [type]: 0 }), {} as ConnectionOutputs),
     picture: '',
-    category_id: '',
     tags: [] as Tag[],
     marker: EquipmentMarker.EXTRA,
   });
   const [availableTags, setAvailableTags] = useState<Tag[]>([]);
-  const [availableCategories, setAvailableCategories] = useState<Category[]>([]);
+
   const [pictureUrl, setPictureUrl] = useState('');
   const [pictureMode, setPictureMode] = useState<'file' | 'url'>('file');
 
@@ -46,7 +44,7 @@ export default function EquipmentForm({ equipment, onSubmit, onCancel }: Equipme
 
   useEffect(() => {
     void fetchTags();
-    void fetchCategories();
+
   }, []);
 
   useEffect(() => {
@@ -74,23 +72,13 @@ export default function EquipmentForm({ equipment, onSubmit, onCancel }: Equipme
         inputs: equipment.inputs,
         outputs: equipment.outputs,
         picture: equipment.picture || '',
-        category_id: equipment.category_id || '',
+
         tags: equipment.tags || [],
         marker: equipment.marker || EquipmentMarker.EXTRA,
       });
     }
   }, [equipment]);
-  const fetchCategories = async () => {
-    const { data, error } = await supabase
-      .from('categories')
-      .select('*')
-      .order('name');
-    if (error) {
-      console.error('Error fetching categories:', error);
-    } else {
-      setAvailableCategories(data || []);
-    }
-  };
+
 
   const fetchTags = async () => {
     const { data, error } = await supabase
@@ -125,12 +113,7 @@ export default function EquipmentForm({ equipment, onSubmit, onCancel }: Equipme
     }
   };
 
-  const selectCategory = (category: Category) => {
-    setFormData({
-      ...formData,
-      category_id: category.id,
-    });
-  };
+
 
   const handlePictureChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -318,30 +301,7 @@ export default function EquipmentForm({ equipment, onSubmit, onCancel }: Equipme
             />
           </div>
 
-          <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">
-              Category *
-            </label>
-            <div className="flex flex-wrap gap-2">
-              {availableCategories.map((category) => {
-                const isSelected = formData.category_id === category.id;
-                return (
-                  <button
-                    key={category.id}
-                    type="button"
-                    onClick={() => selectCategory(category)}
-                    className={`px-4 py-2 rounded-full text-sm font-medium transition-colors ${
-                      isSelected
-                        ? 'bg-blue-600 text-white'
-                        : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
-                    }`}
-                  >
-                    {category.name}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
+
 
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-2">

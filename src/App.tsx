@@ -2,7 +2,7 @@ import { Routes, Route, Navigate, Outlet } from 'react-router-dom';
 import Navigation from './components/navigation';
 import EquipmentPage from '@/pages/equipment';
 import TagsPage from '@/pages/tags';
-import CategoriesPage from '@/pages/categories';
+
 import ArticlesPage from '@/pages/articles';
 import InternationalPage from '@/pages/international';
 import ProfilePage from './pages/profile-page';
@@ -58,7 +58,7 @@ function AppRoutes() {
       }>
         <Route path="/" element={<Navigate to="/equipment" replace />} />
         <Route path="/equipment" element={<EquipmentPage />} />
-        <Route path="/categories" element={<CategoriesPage />} />
+
         <Route path="/tags" element={<TagsPage />} />
         <Route path="/articles" element={<ArticlesPage />} />
         <Route path="/international" element={<InternationalPage />} />

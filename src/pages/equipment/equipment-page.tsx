@@ -57,7 +57,7 @@ export default function EquipmentPage() {
     setLoading(true);
     let query = supabase
       .from('equipment')
-      .select('*, category:categories(*)');
+      .select('*');
 
     if (selectedMarker !== 'all') {
       query = query.eq('marker', selectedMarker);

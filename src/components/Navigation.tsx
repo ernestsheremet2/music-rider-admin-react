@@ -1,10 +1,10 @@
-import { FileText, Folder, Globe, Package, Tags, User, Code } from 'lucide-react';
+import { FileText, Globe, Package, Tags, User, Code } from 'lucide-react';
 import { NavLink } from 'react-router-dom';
 import { LanguageToggle } from '../components/language-toggle.tsx';
 
 const navItems = [
   { to: '/equipment', label: 'Equipment', icon: Package },
-  { to: '/categories', label: 'Categories', icon: Folder },
+
   { to: '/tags', label: 'Tags', icon: Tags },
   { to: '/articles', label: 'Articles', icon: FileText },
   { to: '/international', label: 'International', icon: Globe },
