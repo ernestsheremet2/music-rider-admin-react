@@ -1,11 +1,7 @@
-import { useState, useEffect } from 'react';
-import { Plus, RefreshCw, CreditCard as Edit, Trash2, Tags as TagsIcon } from 'lucide-react';
+import { CreditCard as Edit, Plus, RefreshCw, Tags as TagsIcon, Trash2 } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import type { Tag } from '../types';
 import { supabase } from '../lib/supabase';
-
-type Tag = {
-  id: string;
-  name: string;
-};
 
 export default function TagsPage() {
   const [tags, setTags] = useState<Tag[]>([]);

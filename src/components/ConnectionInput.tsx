@@ -1,4 +1,4 @@
-import { ConnectionType, ConnectionTypeLabels } from '../lib/types/ConnectionType';
+import { ConnectionType, ConnectionTypeLabels } from "../types";
 
 type ConnectionInputProps = {
   label: string;

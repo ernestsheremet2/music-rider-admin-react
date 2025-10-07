@@ -18,7 +18,7 @@ export default function ArticlesPage() {
   });
 
   useEffect(() => {
-    fetchArticles();
+    void fetchArticles();
     // fetchCategories();
   }, []);
 

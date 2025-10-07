@@ -1,12 +1,7 @@
-
-import { useState, useEffect } from 'react';
-import { Plus, RefreshCw, CreditCard as Edit, Trash2, Folder as CategoryIcon } from 'lucide-react';
+import { CreditCard as Edit, Folder as CategoryIcon, Plus, RefreshCw, Trash2 } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import type { Category } from '../types';
 import { supabase } from '../lib/supabase';
-
-type Category = {
-  id: string;
-  name: string;
-};
 
 export default function CategoriesPage() {
   const [categories, setCategories] = useState<Category[]>([]);
