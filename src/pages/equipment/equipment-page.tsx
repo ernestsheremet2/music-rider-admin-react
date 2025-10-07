@@ -1,54 +1,56 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Plus, Search } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
-import { Equipment, Tag, Category, type EquipmentTagJoin, type EquipmentTag } from '@/types';
+import { Equipment, Tag, EquipmentMarker, type EquipmentTagJoin, type EquipmentTag } from '@/types';
 import { useLocale } from '@/lib/locale-context';
 import { localizedContent } from '@/lib/locales';
 import EquipmentCard from '@/pages/equipment/components/equipment-card.tsx';
 import EquipmentForm from '@/pages/equipment/components/equipment-form.tsx';
 import PageHeader from '@/components/page-header';
 
-type CategoryWithCount = Category & { count: number };
+type MarkerWithCount = {
+  marker: EquipmentMarker;
+  count: number;
+};
 
 export default function EquipmentPage() {
   const { locale } = useLocale();
   const [equipment, setEquipment] = useState<Equipment[]>([]);
-  const [categories, setCategories] = useState<CategoryWithCount[]>([]);
-  const [selectedCategory, setSelectedCategory] = useState<string>('all');
+  const [markerCounts, setMarkerCounts] = useState<MarkerWithCount[]>([]);
+  const [selectedMarker, setSelectedMarker] = useState<EquipmentMarker | 'all'>('all');
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [loading, setLoading] = useState(true);
   const [showForm, setShowForm] = useState(false);
   const [editingEquipment, setEditingEquipment] = useState<Equipment | undefined>();
 
-  const fetchCategories = async () => {
-    const { data: categoriesData, error: categoriesError } = await supabase
-      .from('categories')
-      .select('*')
-      .order('name');
+  const fetchMarkerCounts = async () => {
+    const { data: equipmentData, error } = await supabase
+      .from('equipment')
+      .select('marker');
 
-    if (categoriesError) {
-      console.error('Error fetching categories:', categoriesError);
+    if (error) {
+      console.error('Error fetching equipment markers:', error);
       return;
     }
 
-    // Get count of equipment per category
-    const equipmentCounts: Record<string, number> = {};
-    const { data: equipmentData } = await supabase
-      .from('equipment')
-      .select('category_id');
+    // Count equipment per marker
+    const counts = Object.values(EquipmentMarker).reduce((acc, marker) => {
+      acc[marker] = 0;
+      return acc;
+    }, {} as Record<string, number>);
 
-    (equipmentData || []).forEach((item) => {
-      if (item.category_id) {
-        equipmentCounts[item.category_id] = (equipmentCounts[item.category_id] || 0) + 1;
+    equipmentData?.forEach((item) => {
+      if (item.marker) {
+        counts[item.marker] = (counts[item.marker] || 0) + 1;
       }
     });
 
-    const categoriesWithCount = (categoriesData || []).map((category) => ({
-      ...category,
-      count: equipmentCounts[category.id] || 0,
+    const markerStats = Object.entries(counts).map(([marker, count]) => ({
+      marker: marker as EquipmentMarker,
+      count,
     }));
 
-    setCategories(categoriesWithCount);
+    setMarkerCounts(markerStats);
   };
 
   const fetchEquipment = useCallback(async () => {
@@ -57,8 +59,8 @@ export default function EquipmentPage() {
       .from('equipment')
       .select('*, category:categories(*)');
 
-    if (selectedCategory !== 'all') {
-      query = query.eq('category_id', selectedCategory);
+    if (selectedMarker !== 'all') {
+      query = query.eq('marker', selectedMarker);
     }
 
     const { data: equipmentData, error: equipmentError } = await query;
@@ -105,10 +107,10 @@ export default function EquipmentPage() {
 
     setEquipment(filteredEquipment);
     setLoading(false);
-  }, [selectedCategory, searchQuery, locale]);
+  }, [selectedMarker, searchQuery, locale]);
 
   useEffect(() => {
-    void fetchCategories();
+    void fetchMarkerCounts();
   }, []);
 
   useEffect(() => {
@@ -234,28 +236,28 @@ export default function EquipmentPage() {
       <div className="flex flex-col gap-4 mb-6">
         <div className="flex gap-2 overflow-x-auto pb-4 -mx-2 px-2">
           <button
-            onClick={() => setSelectedCategory('all')}
+            onClick={() => setSelectedMarker('all')}
             className={`px-4 py-2 rounded-full whitespace-nowrap transition-colors ${
-              selectedCategory === 'all'
+              selectedMarker === 'all'
                 ? 'bg-blue-600 text-white shadow-md'
                 : 'bg-blue-50 text-blue-600 hover:bg-blue-100 border border-blue-100'
             }`}
           >
-            All Equipment
-            <span className="ml-2 text-xs opacity-75">({categories.reduce((sum, cat) => sum + cat.count, 0)})</span>
+            All
+            <span className="ml-2 text-xs opacity-75">({markerCounts.reduce((sum, m) => sum + m.count, 0)})</span>
           </button>
-          {categories.map((category) => (
+          {markerCounts.map(({ marker, count }) => (
             <button
-              key={category.id}
-              onClick={() => setSelectedCategory(category.id)}
+              key={marker}
+              onClick={() => setSelectedMarker(marker)}
               className={`px-4 py-2 rounded-full whitespace-nowrap transition-colors ${
-                selectedCategory === category.id
+                selectedMarker === marker
                   ? 'bg-blue-600 text-white shadow-md'
                   : 'bg-blue-50 text-blue-600 hover:bg-blue-100 border border-blue-100'
               }`}
             >
-              {category.name}
-              <span className="ml-2 text-xs opacity-75">({category.count})</span>
+              {marker.charAt(0).toUpperCase() + marker.slice(1)}
+              <span className="ml-2 text-xs opacity-75">({count})</span>
             </button>
           ))}
         </div>
