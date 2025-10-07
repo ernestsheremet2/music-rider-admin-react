@@ -2,7 +2,7 @@ import { CreditCard as Edit, Plus, Tags as TagsIcon, Trash2 } from 'lucide-react
 import { useEffect, useState } from 'react';
 import type { Tag } from '@/types';
 import { supabase } from '@/lib/supabase';
-import PageHeader from '@/components/PageHeader';
+import PageHeader from '@/components/page-header';
 
 export default function TagsPage() {
   const [tags, setTags] = useState<Tag[]>([]);

@@ -1,1 +1,1 @@
-export { default } from './EquipmentPage';
+export { default } from './equipment-page';

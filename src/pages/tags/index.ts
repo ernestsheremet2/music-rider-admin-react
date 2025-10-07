@@ -1,1 +1,1 @@
-export { default } from './TagsPage';
+export { default } from './tags-page';

@@ -1,13 +1,13 @@
 import { Routes, Route, Navigate, Outlet } from 'react-router-dom';
-import Navigation from './components/Navigation';
+import Navigation from './components/navigation';
 import EquipmentPage from '@/pages/equipment';
 import TagsPage from '@/pages/tags';
 import CategoriesPage from '@/pages/categories';
 import ArticlesPage from '@/pages/articles';
 import InternationalPage from '@/pages/international';
-import ProfilePage from './pages/ProfilePage';
-import LoginPage from './pages/LoginPage';
-import RegisterPage from './pages/RegisterPage';
+import ProfilePage from './pages/profile-page';
+import LoginPage from './pages/login-page';
+import RegisterPage from './pages/register-page';
 import { AuthProvider } from './lib/auth';
 import { LocaleProvider } from './lib/locale-context';
 import { useAuth } from './lib/hooks';

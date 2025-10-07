@@ -1,1 +1,1 @@
-export { default } from './ArticlesPage';
+export { default } from './articles-page';

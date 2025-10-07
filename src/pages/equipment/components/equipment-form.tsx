@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { X } from 'lucide-react';
-import SimpleConnectionInput from '@/pages/equipment/components/SimpleConnectionInput.tsx';
+import SimpleConnectionInput from '@/pages/equipment/components/simple-connection-input.tsx';
 import { supabase } from '@/lib/supabase.ts';
 import {
   ConnectionType,

@@ -4,9 +4,9 @@ import { supabase } from '@/lib/supabase';
 import { Equipment, Tag, Category, type EquipmentTagJoin, type EquipmentTag } from '@/types';
 import { useLocale } from '@/lib/locale-context';
 import { localizedContent } from '@/lib/locales';
-import EquipmentCard from '@/pages/equipment/components/EquipmentCard.tsx';
-import EquipmentForm from '@/pages/equipment/components/EquipmentForm.tsx';
-import PageHeader from '@/components/PageHeader';
+import EquipmentCard from '@/pages/equipment/components/equipment-card.tsx';
+import EquipmentForm from '@/pages/equipment/components/equipment-form.tsx';
+import PageHeader from '@/components/page-header';
 
 type CategoryWithCount = Category & { count: number };
 

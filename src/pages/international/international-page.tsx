@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { Plus, CreditCard as Edit, Trash2, Globe } from 'lucide-react';
 import type { Translation } from '@/types';
 import { supabase } from '@/lib/supabase';
-import PageHeader from '@/components/PageHeader';
+import PageHeader from '@/components/page-header';
 
 export default function InternationalPage() {
   const [translations, setTranslations] = useState<Translation[]>([]);

@@ -3,7 +3,7 @@ import { Plus } from 'lucide-react';
 import type { Article } from '@/types';
 import { supabase } from '@/lib/supabase';
 import ArticleCard from '@/pages/articles/components/ArticleCard.tsx';
-import PageHeader from '@/components/PageHeader';
+import PageHeader from '@/components/page-header';
 
 export default function ArticlesPage() {
   const [articles, setArticles] = useState<Article[]>([]);

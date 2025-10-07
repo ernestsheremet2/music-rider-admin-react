@@ -1,1 +1,1 @@
-export { default } from './InternationalPage';
+export { default } from './international-page';

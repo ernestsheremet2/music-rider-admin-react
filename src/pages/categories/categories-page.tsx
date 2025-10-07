@@ -2,7 +2,7 @@ import type { Category } from '@/types';
 import { useState, useEffect } from 'react';
 import { Plus, CreditCard as Edit, Trash2, Folder as CategoryIcon } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
-import PageHeader from '@/components/PageHeader';
+import PageHeader from '@/components/page-header';
 
 export default function CategoriesPage() {
   const [categories, setCategories] = useState<Category[]>([]);
