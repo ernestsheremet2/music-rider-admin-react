@@ -1,6 +1,6 @@
 // src/components/LanguageToggle.tsx
 import { Globe2 } from 'lucide-react';
-import { Locale } from '../lib/locales.ts';
+import { Locale } from '../types';
 import { useLocale } from '../lib/locale-context.tsx';
 
 export const LanguageToggle = () => {

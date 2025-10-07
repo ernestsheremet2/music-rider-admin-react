@@ -1,4 +1,5 @@
-import { Locale, getDefaultLocale } from './locales';
+import { Locale } from '../types';
+import { getDefaultLocale } from './locales';
 
 export const getLocaleFromStorage = (): Locale => {
   const savedLocale = localStorage.getItem('preferred-locale') as Locale;
