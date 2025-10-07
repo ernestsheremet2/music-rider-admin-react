@@ -214,34 +214,9 @@ export default function EquipmentForm({ equipment, onSubmit, onCancel }: Equipme
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">
+              <label className="block text-sm font-medium text-gray-700 mb-1">
                 Picture
               </label>
-              <div className="flex gap-2 mb-2">
-                <button
-                  type="button"
-                  onClick={() => setPictureMode('file')}
-                  className={`px-3 py-1 text-sm rounded-lg transition-colors ${
-                    pictureMode === 'file'
-                      ? 'bg-blue-600 text-white'
-                      : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
-                  }`}
-                >
-                  Upload File
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => setPictureMode('url')}
-                  className={`px-3 py-1 text-sm rounded-lg transition-colors ${
-                    pictureMode === 'url'
-                      ? 'bg-blue-600 text-white'
-                      : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
-                  }`}
-                >
-                  From URL
-                </button>
-              </div>
 
               {pictureMode === 'file' ? (
                 <input
@@ -269,24 +244,54 @@ export default function EquipmentForm({ equipment, onSubmit, onCancel }: Equipme
                 </div>
               )}
 
-              {formData.picture && (
-                <div className="mt-2 relative w-fit">
-                  <img
-                    src={formData.picture}
-                    alt="Preview"
-                    className="w-32 h-32 object-cover rounded-lg border border-gray-300"
-                  />
-                  <button
-                    type="button"
-                    onClick={() => setFormData({ ...formData, picture: '' })}
-                    className="absolute -top-2 -right-2 p-1 bg-red-500 text-white rounded-full hover:bg-red-600 transition-colors"
-                  >
-                    <X size={16} />
-                  </button>
-                </div>
-              )}
+              <div className="flex gap-2 my-2">
+                <button
+                  type="button"
+                  onClick={() => setPictureMode('file')}
+                  className={`px-3 py-1 text-sm rounded-lg transition-colors ${
+                    pictureMode === 'file'
+                      ? 'bg-blue-600 text-white'
+                      : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                  }`}
+                >
+                  Upload File
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setPictureMode('url')}
+                  className={`px-3 py-1 text-sm rounded-lg transition-colors ${
+                    pictureMode === 'url'
+                      ? 'bg-blue-600 text-white'
+                      : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                  }`}
+                >
+                  From URL
+                </button>
+              </div>
             </div>
           </div>
+
+        {formData.picture && (
+          <div className="flex justify-center items-center gap-2">
+            
+              <div className="mt-2 relative w-fit">
+                <img
+                  src={formData.picture}
+                  alt="Preview"
+                  className="w-32 h-32 object-cover rounded-lg border border-gray-300"
+                />
+                <button
+                  type="button"
+                  onClick={() => setFormData({ ...formData, picture: '' })}
+                  className="absolute -top-2 -right-2 p-1 bg-red-500 text-white rounded-full hover:bg-red-600 transition-colors"
+                >
+                  <X size={16} />
+                </button>
+              </div>
+            
+          </div>
+          )}
 
           <div className="grid grid-cols-2 gap-4">
             <SimpleConnectionInput
@@ -300,8 +305,6 @@ export default function EquipmentForm({ equipment, onSubmit, onCancel }: Equipme
               onChange={(outputs) => setFormData({ ...formData, outputs })}
             />
           </div>
-
-
 
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-2">
