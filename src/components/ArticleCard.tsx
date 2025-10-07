@@ -1,5 +1,5 @@
 import { CreditCard as Edit, Trash2, FileText, CheckCircle, Circle } from 'lucide-react';
-import type { Article } from '../types';
+import type { Article } from '@/types';
 
 type ArticleCardProps = {
   article: Article;

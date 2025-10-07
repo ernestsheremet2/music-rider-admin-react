@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Plus, RefreshCw, Search } from 'lucide-react';
 import { supabase } from '../lib/supabase';
-import { Equipment, Tag, Category, type EquipmentTagJoin, type EquipmentTag } from '../types';
+import { Equipment, Tag, Category, type EquipmentTagJoin, type EquipmentTag } from '@/types';
 import { useLocale } from '../lib/locale-context';
 import { localizedContent } from '../lib/locales';
-import EquipmentCard from '../components/EquipmentCard';
-import EquipmentForm from '../components/EquipmentForm';
+import EquipmentCard from '@/components/EquipmentCard';
+import EquipmentForm from '@/components/EquipmentForm';
 
 type CategoryWithCount = Category & { count: number };
 

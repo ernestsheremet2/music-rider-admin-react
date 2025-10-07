@@ -11,9 +11,9 @@ import {
   Category,
   LocaleLabels,
   Locale
-} from '../types';
+} from '@/types';
 
-import { EquipmentFormData } from '../types';
+import { EquipmentFormData } from '@/types';
 
 type EquipmentFormProps = {
   equipment?: Equipment;
@@ -40,11 +40,11 @@ export default function EquipmentForm({ equipment, onSubmit, onCancel }: Equipme
   const [pictureUrl, setPictureUrl] = useState('');
   const [pictureMode, setPictureMode] = useState<'file' | 'url'>('file');
 
-  console.log(formData);
+  // console.log(formData);
 
   useEffect(() => {
-    fetchTags();
-    fetchCategories();
+    void fetchTags();
+    void fetchCategories();
   }, []);
 
   useEffect(() => {
