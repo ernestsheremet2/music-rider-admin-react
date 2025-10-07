@@ -1,21 +1,9 @@
-export enum Locale {
-  English = 'en',
-  Russian = 'ru',
-}
-
-export const LocaleLabels: Record<Locale, string> = {
-  [Locale.English]: 'English',
-  [Locale.Russian]: 'Русский',
-};
+import { Locale, type LocalizedContent } from '../types';
 
 export const getDefaultLocale = (): Locale => {
   const browserLocale = navigator.language.split('-')[0] as Locale;
   return browserLocale ?? Locale.English;
 };
-
-export type LocalizedContent = {
-  [key in Locale]?: string;
-} | string;
 
 export const localizedContent = (content: LocalizedContent | null | undefined, locale: Locale): string => {
   if (!content) return '';

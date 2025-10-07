@@ -3,7 +3,7 @@ import { ArrowLeftCircle, ArrowRightCircle, Pencil as Edit, Trash2 } from 'lucid
 import { useLocale } from '../lib/locale-context';
 import { localizedContent } from '../lib/locales';
 import ConnectionSummary from './ConnectionSummary';
-import { Equipment } from '../lib/supabase';
+import { Equipment } from '../types';
 
 type EquipmentCardProps = {
   equipment: Equipment;
@@ -41,7 +41,7 @@ export default function EquipmentCard({ equipment, onEdit, onDelete }: Equipment
           ) : IconComponent ? (
             <IconComponent size={40} className="text-blue-600" strokeWidth={1.5} />
           ) : (
-            <Icons.Box size={40} className="text-gray-400" strokeWidth={1.5} />
+            <Icons.StopCircleIcon size={40} className="text-red-400" strokeWidth={1.5} />
           )}
         </div>
 

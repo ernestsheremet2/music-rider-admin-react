@@ -1,7 +1,7 @@
-import { ConnectionType, ConnectionTypeLabels } from '../lib/types/ConnectionType';
+import { ConnectionType, ConnectionTypeLabels, ConnectionInputs, ConnectionOutputs } from '../types';
 
 type ConnectionSummaryProps = {
-  connections: Record<ConnectionType, number>;
+  connections: ConnectionInputs | ConnectionOutputs;
   className?: string;
 };
 

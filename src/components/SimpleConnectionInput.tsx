@@ -1,6 +1,6 @@
 import { Plus, X } from 'lucide-react';
 import { useState } from 'react';
-import { ConnectionType, ConnectionTypeLabels } from '../lib/types/ConnectionType';
+import { ConnectionType, ConnectionTypeLabels } from '../types';
 
 type SimpleConnectionInputProps = {
   label: string;

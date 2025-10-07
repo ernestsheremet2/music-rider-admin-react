@@ -1,23 +1,4 @@
 import { supabase } from './supabase.js';
-import { EquipmentItem, mainBD } from './myEquipments.js';
-
-//   const getBase64Picture = (pictureUrl: string | undefined) => {
-//     let base64: string = ''
-
-//     if (pictureUrl?.trim()) {
-//       fetch(pictureUrl)
-//         .then(response => response.blob())
-//         .then(blob => {
-//           const reader = new FileReader();
-//           reader.onloadend = () => {
-//             base64 = reader.result as string;
-//           };
-//           reader.readAsDataURL(blob);
-//         })
-//     }
-
-//     return base64;
-//   };
 
 async function showCategories() {
         const { data, error } = await supabase
@@ -28,7 +9,7 @@ async function showCategories() {
     console.log(data);
 }
 
-async function createEquipment(input: EquipmentItem) {
+async function createEquipment(input: any) {
   try {
     // First, get the category ID
     const { data: category, error: categoryError } = await supabase
@@ -97,7 +78,7 @@ async function createEquipment(input: EquipmentItem) {
 // Function to insert all equipment
 async function insertAllEquipment() {
   try {
-    for (const equipment of mainBD) {
+    for (const equipment of []) {
       await createEquipment(equipment);
     }
     console.log('All equipment inserted successfully');

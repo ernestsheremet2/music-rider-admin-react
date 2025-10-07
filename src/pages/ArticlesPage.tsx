@@ -1,26 +1,12 @@
 import { useState, useEffect } from 'react';
 import { Plus, RefreshCw } from 'lucide-react';
+import type { Article } from '../types';
 import { supabase } from '../lib/supabase';
 import ArticleCard from '../components/ArticleCard';
 
-type Article = {
-  id: string;
-  title: string;
-  content: string;
-  category_id: string | null;
-  published: boolean;
-  created_at: string;
-  updated_at: string;
-};
-
-type Category = {
-  id: string;
-  name: string;
-};
-
 export default function ArticlesPage() {
   const [articles, setArticles] = useState<Article[]>([]);
-  const [categories, setCategories] = useState<Category[]>([]);
+  // const [categories, setCategories] = useState<Category[]>([]);
   const [loading, setLoading] = useState(true);
   const [showForm, setShowForm] = useState(false);
   const [editingArticle, setEditingArticle] = useState<Article | undefined>();
@@ -33,7 +19,7 @@ export default function ArticlesPage() {
 
   useEffect(() => {
     fetchArticles();
-    fetchCategories();
+    // fetchCategories();
   }, []);
 
   const fetchArticles = async () => {
@@ -51,17 +37,17 @@ export default function ArticlesPage() {
     setLoading(false);
   };
 
-  const fetchCategories = async () => {
-    const { data, error } = await supabase
-      .from('categories')
-      .select('*')
-      .order('name');
-    if (error) {
-      console.error('Error fetching categories:', error);
-    } else {
-      setCategories(data || []);
-    }
-  };
+  // const fetchCategories = async () => {
+  //   const { data, error } = await supabase
+  //     .from('categories')
+  //     .select('*')
+  //     .order('name');
+  //   if (error) {
+  //     console.error('Error fetching categories:', error);
+  //   } else {
+  //     setCategories(data || []);
+  //   }
+  // };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -84,7 +70,7 @@ export default function ArticlesPage() {
         setShowForm(false);
         setEditingArticle(undefined);
         setFormData({ title: '', content: '', category_id: '', published: false });
-        fetchCategories();
+        // fetchCategories();
       }
     } else {
       const { error } = await supabase.from('articles').insert([dataToSubmit]);
@@ -220,25 +206,23 @@ export default function ArticlesPage() {
                 />
               </div>
 
-
-
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">
-                  Category
-                </label>
-                <select
-                  value={formData.category_id}
-                  onChange={(e) => setFormData({ ...formData, category_id: e.target.value })}
-                  className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                >
-                  <option value="">No category</option>
-                  {categories.map((category) => (
-                    <option key={category.id} value={category.id}>
-                      {category.name}
-                    </option>
-                  ))}
-                </select>
-              </div>
+              {/*<div>*/}
+              {/*  <label className="block text-sm font-medium text-gray-700 mb-1">*/}
+              {/*    Category*/}
+              {/*  </label>*/}
+              {/*  <select*/}
+              {/*    value={formData.category_id}*/}
+              {/*    onChange={(e) => setFormData({ ...formData, category_id: e.target.value })}*/}
+              {/*    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"*/}
+              {/*  >*/}
+              {/*    <option value="">No category</option>*/}
+              {/*    {categories.map((category) => (*/}
+              {/*      <option key={category.id} value={category.id}>*/}
+              {/*        {category.name}*/}
+              {/*      </option>*/}
+              {/*    ))}*/}
+              {/*  </select>*/}
+              {/*</div>*/}
 
               <div className="flex items-center gap-2">
                 <input

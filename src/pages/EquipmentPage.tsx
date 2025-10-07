@@ -1,12 +1,13 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Plus, RefreshCw, Search } from 'lucide-react';
-import { supabase, Equipment, Tag, Category } from '../lib/supabase';
+import { supabase } from '../lib/supabase';
+import { Equipment, Tag, Category, type EquipmentTagJoin, type EquipmentTag } from '../types';
 import { useLocale } from '../lib/locale-context';
 import { localizedContent } from '../lib/locales';
-
-type CategoryWithCount = Category & { count: number };
 import EquipmentCard from '../components/EquipmentCard';
 import EquipmentForm from '../components/EquipmentForm';
+
+type CategoryWithCount = Category & { count: number };
 
 export default function EquipmentPage() {
   const { locale } = useLocale();
@@ -74,13 +75,6 @@ export default function EquipmentPage() {
           .select('tag_id, tags(id, name)')
           .eq('equipment_id', eq.id);
 
-        interface EquipmentTagJoin {
-          tag_id: string;
-          tags: {
-            id: string;
-            name: string;
-          }[];
-        }
         const tags = tagData?.flatMap((t: EquipmentTagJoin) => t.tags) || [];
         return { ...eq, tags };
       })
@@ -135,7 +129,7 @@ export default function EquipmentPage() {
     }
 
     if (tags && tags.length > 0 && newEquipment) {
-      const equipmentTags = tags.map((tag: Tag) => ({
+      const equipmentTags: EquipmentTag[] = tags.map((tag: Tag) => ({
         equipment_id: newEquipment.id,
         tag_id: tag.id,
       }));

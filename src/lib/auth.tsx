@@ -1,12 +1,7 @@
-import { createContext, useEffect, useState } from 'react';
-import { supabase } from '../lib/supabase';
 import type { User } from '@supabase/supabase-js';
-
-interface AuthContextType {
-  user: User | null;
-  loading: boolean;
-  signOut: () => Promise<void>;
-}
+import { createContext, useEffect, useState } from 'react';
+import type { AuthContextType } from '../types';
+import { supabase } from '../lib/supabase';
 
 export const AuthContext = createContext<AuthContextType>({
   user: null,
@@ -46,4 +41,3 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     </AuthContext.Provider>
   );
 }
-

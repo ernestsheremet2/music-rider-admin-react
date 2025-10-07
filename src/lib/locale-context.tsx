@@ -1,11 +1,7 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
-import { Locale } from './locales';
+import React, { createContext, useContext, useEffect, useState } from 'react';
+import type { LocaleContextType } from '../types';
 import { getLocaleFromStorage, saveLocaleToStorage } from './locale-hook';
-
-interface LocaleContextType {
-  locale: Locale;
-  setLocale: (locale: Locale) => void;
-}
+import { Locale } from './locales';
 
 const LocaleContext = createContext<LocaleContextType | undefined>(undefined);
 

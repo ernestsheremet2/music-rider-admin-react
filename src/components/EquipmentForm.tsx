@@ -1,13 +1,23 @@
 import { useState, useEffect } from 'react';
 import { X } from 'lucide-react';
-import { ConnectionType } from '../lib/types/ConnectionType';
 import SimpleConnectionInput from './SimpleConnectionInput';
-import { supabase, Equipment, Tag, Category } from '../lib/supabase';
-import { Locale, LocaleLabels } from '../lib/locales';
+import { supabase } from '../lib/supabase';
+import {
+  ConnectionType,
+  ConnectionInputs,
+  ConnectionOutputs,
+  Equipment,
+  Tag,
+  Category,
+  LocaleLabels,
+  Locale
+} from '../types';
+
+import { EquipmentFormData } from '../types';
 
 type EquipmentFormProps = {
   equipment?: Equipment;
-  onSubmit: (data: Omit<Equipment, 'id' | 'created_at' | 'updated_at'>) => void;
+  onSubmit: (data: EquipmentFormData) => void;
   onCancel: () => void;
 };
 
@@ -19,8 +29,8 @@ export default function EquipmentForm({ equipment, onSubmit, onCancel }: Equipme
     },
     descr: '',
     icon: '',
-    inputs: Object.values(ConnectionType).reduce((acc, type) => ({ ...acc, [type]: 0 }), {} as Record<ConnectionType, number>),
-    outputs: Object.values(ConnectionType).reduce((acc, type) => ({ ...acc, [type]: 0 }), {} as Record<ConnectionType, number>),
+    inputs: Object.values(ConnectionType).reduce((acc, type) => ({ ...acc, [type]: 0 }), {} as ConnectionInputs),
+    outputs: Object.values(ConnectionType).reduce((acc, type) => ({ ...acc, [type]: 0 }), {} as ConnectionOutputs),
     picture: '',
     category_id: '',
     tags: [] as Tag[],
