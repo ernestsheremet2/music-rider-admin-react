@@ -1,4 +1,4 @@
-import { CreditCard as Edit, Plus, Tags as TagsIcon, Trash2 } from 'lucide-react';
+import { Pencil as Edit, Plus, Tags as TagsIcon, Trash2 } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import type { Tag } from '@/types';
 import { supabase } from '@/lib/supabase';
