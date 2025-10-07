@@ -1,37 +1,44 @@
 import { supabase } from '@/lib/supabase';
-import { EquipmentMarker } from '@/types/equipment';
+import { myBD } from './my-old-bd';
+import { Locale } from '@/types';
 
-// Define category name to marker mapping
-const categoryToMarker: { [key: string]: EquipmentMarker } = {
-  'equipment': EquipmentMarker.DEVICE,
-  'monitor': EquipmentMarker.MONITOR,
-  'microphone': EquipmentMarker.SIGNAL,
-  'extra': EquipmentMarker.EXTRA,
-  'stand': EquipmentMarker.STAND,
-  'connector': EquipmentMarker.CONNECTOR
+const handlePictureUrlSet = async (pictureUrl: string): Promise<string> => {
+  let base64: string = '';
+
+  if (pictureUrl.trim()) {
+    try {
+      // Use a CORS proxy service
+      const proxyUrl = 'https://cors-anywhere.herokuapp.com/';
+      const response = await fetch(proxyUrl + pictureUrl, {
+        headers: {
+          'Origin': 'http://localhost:5173',
+          'X-Requested-With': 'XMLHttpRequest'
+        }
+      });
+
+      if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
+
+      const blob = await response.blob();
+      base64 = await new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onloadend = () => resolve(reader.result as string);
+        reader.readAsDataURL(blob);
+      });
+    } catch (error) {
+      console.error('Error fetching image:', error);
+      console.log('Failed URL:', pictureUrl);
+    }
+  }
+
+  return base64;
 };
 
 export const updateEquipments = async () => {
-    // Fetch all categories
-    const { data: categoriesData, error: categoriesError } = await supabase
-      .from('categories')
-      .select('*')
-      .order('name');
-
-    if (categoriesError) {
-        console.error('Error fetching categories:', categoriesError);
-        return;
-    }
-
-    // Create a map of category ID to category name
-    const categoryMap = new Map(
-        categoriesData?.map(category => [category.id, category.name.toLowerCase()])
-    );
-
-    // Fetch all equipment
     const { data: equipments, error: equipmentsError } = await supabase
       .from('equipment')
-      .select('id, category_id');
+      .select('id, name, picture');
 
     if (equipmentsError) {
         console.error('Error fetching equipments:', equipmentsError);
@@ -44,19 +51,24 @@ export const updateEquipments = async () => {
 
     // Update each equipment item
     for (const equipment of (equipments || [])) {
-        const categoryName = categoryMap.get(equipment.category_id)?.toLowerCase();
-        if (!categoryName) {
-            console.warn(`Category not found for equipment ${equipment.id}`);
+        const url = myBD.find(item => item.name[0] === equipment.name[Locale.English])?.picture;
+
+        if(!url) {
             continue;
         }
 
-        // Get marker based on category name
-        let marker = categoryToMarker[categoryName] || EquipmentMarker.EXTRA;
+        console.log(url)
+        const pictureBase64 = await handlePictureUrlSet(url);
+        console.log(pictureBase64);
+
+        if (!pictureBase64) {
+            continue;
+        }
 
         // Update the equipment with the new marker
         const { error: updateError } = await supabase
             .from('equipment')
-            .update({ marker })
+            .update({ picture: pictureBase64 })
             .eq('id', equipment.id);
 
         if (updateError) {
@@ -64,7 +76,7 @@ export const updateEquipments = async () => {
             errorCount++;
         } else {
             successCount++;
-            console.log(`Updated equipment ${equipment.id} with marker ${marker}`);
+            console.log(`Updated equipment ${equipment.id} with base64 picture`);
         }
     }
 

@@ -1,3 +1,4 @@
+import { updateEquipments } from '@/scripts/update-equipments.ts';
 import { Play, Loader2 } from 'lucide-react';
 import PageHeader from '@/components/page-header';
 import { useState } from 'react';
@@ -9,9 +10,8 @@ export default function DevelopPage() {
     setIsRunning(true);
     try {
       console.log('Starting script...');
-      await setTimeout(() => {}, 1000); // Simulate delay
+      await updateEquipments();
       console.log('Script completed.');
-        // +      await updateEquipments();
     } catch (error) {
       console.error('Script error:', error);
     } finally {
