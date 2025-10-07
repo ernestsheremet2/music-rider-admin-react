@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="100" height="100" viewBox="0 0 100 100" version="1.1" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="50" cy="50" r="50" fill="#2a77a8"/>
+  <g transform="translate(50, 50) scale(1.15) translate(-50, -50)" fill="#ffffff">
+    <path d="M50,93.5A43.5,43.5,0,1,1,93.5,50,43.55,43.55,0,0,1,50,93.5Zm0-85A41.5,41.5,0,1,0,91.5,50,41.55,41.55,0,0,0,50,8.5Z"/>
+    <circle cx="28.57" cy="52.07" r="7.32"/>
+    <circle cx="71.26" cy="52.07" r="7.32"/>
+    <circle cx="50" cy="71.18" r="7.32"/>
+  </g>
+</svg>
