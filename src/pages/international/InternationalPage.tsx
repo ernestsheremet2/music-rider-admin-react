@@ -1,7 +1,8 @@
 import { useState, useEffect } from 'react';
-import { Plus, RefreshCw, CreditCard as Edit, Trash2, Globe } from 'lucide-react';
+import { Plus, CreditCard as Edit, Trash2, Globe } from 'lucide-react';
 import type { Translation } from '@/types';
 import { supabase } from '@/lib/supabase';
+import PageHeader from '@/components/PageHeader';
 
 export default function InternationalPage() {
   const [translations, setTranslations] = useState<Translation[]>([]);
@@ -97,29 +98,14 @@ export default function InternationalPage() {
 
   return (
     <div>
-      <div className="mb-8">
-        <div className="flex items-center justify-between mb-2">
-          <h1 className="text-4xl font-bold text-gray-800">International</h1>
-          <div className="flex gap-3">
-            <button
-              onClick={fetchTranslations}
-              disabled={loading}
-              className="flex items-center gap-2 px-4 py-2 bg-gray-600 text-white rounded-lg hover:bg-gray-700 transition-colors disabled:opacity-50"
-            >
-              <RefreshCw size={20} className={loading ? 'animate-spin' : ''} />
-              Refresh
-            </button>
-            <button
-              onClick={() => setShowForm(true)}
-              className="flex items-center gap-2 px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors shadow-md hover:shadow-lg"
-            >
-              <Plus size={20} />
-              Add Translation
-            </button>
-          </div>
-        </div>
-        <p className="text-gray-600">Manage internationalization and translations</p>
-      </div>
+      <PageHeader
+        title="International"
+        subtitle="Manage internationalization and translations"
+        onRefresh={fetchTranslations}
+        onAdd={() => setShowForm(true)}
+        addButtonText="Add Translation"
+        loading={loading}
+      />
 
       {loading ? (
         <div className="flex items-center justify-center py-16">

@@ -1,11 +1,12 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Plus, RefreshCw, Search } from 'lucide-react';
+import { Plus, Search } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
 import { Equipment, Tag, Category, type EquipmentTagJoin, type EquipmentTag } from '@/types';
 import { useLocale } from '@/lib/locale-context';
 import { localizedContent } from '@/lib/locales';
 import EquipmentCard from '@/pages/equipment/components/EquipmentCard.tsx';
 import EquipmentForm from '@/pages/equipment/components/EquipmentForm.tsx';
+import PageHeader from '@/components/PageHeader';
 
 type CategoryWithCount = Category & { count: number };
 
@@ -221,29 +222,14 @@ export default function EquipmentPage() {
         </div>
       )}
 
-      <div className="mb-4">
-        <div className="flex items-center justify-between mb-2">
-          <h1 className="text-4xl font-bold text-gray-800">Equipment</h1>
-          <div className="flex gap-3">
-            <button
-              onClick={fetchEquipment}
-              disabled={loading}
-              className="flex items-center gap-2 px-4 py-2 bg-gray-600 text-white rounded-lg hover:bg-gray-700 transition-colors disabled:opacity-50"
-            >
-              <RefreshCw size={20} className={loading ? 'animate-spin' : ''} />
-              Refresh
-            </button>
-            <button
-              onClick={() => setShowForm(true)}
-              className="flex items-center gap-2 px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors shadow-md hover:shadow-lg"
-            >
-              <Plus size={20} />
-              Add Equipment
-            </button>
-          </div>
-        </div>
-        <p className="text-gray-600">Manage your equipment inventory</p>
-      </div>
+      <PageHeader
+        title="Equipment"
+        subtitle="Manage your equipment inventory"
+        onRefresh={fetchEquipment}
+        onAdd={() => setShowForm(true)}
+        addButtonText="Add Equipment"
+        loading={loading}
+      />
 
       <div className="flex flex-col gap-4 mb-6">
         <div className="flex gap-2 overflow-x-auto pb-4 -mx-2 px-2">

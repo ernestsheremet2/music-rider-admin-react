@@ -1,7 +1,8 @@
 import type { Category } from '@/types';
 import { useState, useEffect } from 'react';
-import { Plus, RefreshCw, CreditCard as Edit, Trash2, Folder as CategoryIcon } from 'lucide-react';
+import { Plus, CreditCard as Edit, Trash2, Folder as CategoryIcon } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
+import PageHeader from '@/components/PageHeader';
 
 export default function CategoriesPage() {
   const [categories, setCategories] = useState<Category[]>([]);
@@ -88,29 +89,14 @@ export default function CategoriesPage() {
 
   return (
     <div>
-      <div className="mb-8">
-        <div className="flex items-center justify-between mb-2">
-          <h1 className="text-4xl font-bold text-gray-800">Categories</h1>
-          <div className="flex gap-3">
-            <button
-              onClick={fetchCategories}
-              disabled={loading}
-              className="flex items-center gap-2 px-4 py-2 bg-gray-600 text-white rounded-lg hover:bg-gray-700 transition-colors disabled:opacity-50"
-            >
-              <RefreshCw size={20} className={loading ? 'animate-spin' : ''} />
-              Refresh
-            </button>
-            <button
-              onClick={() => setShowForm(true)}
-              className="flex items-center gap-2 px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors shadow-md hover:shadow-lg"
-            >
-              <Plus size={20} />
-              Add Category
-            </button>
-          </div>
-        </div>
-        <p className="text-gray-600">Manage equipment categories</p>
-      </div>
+      <PageHeader
+        title="Categories"
+        subtitle="Manage equipment categories"
+        onRefresh={fetchCategories}
+        onAdd={() => setShowForm(true)}
+        addButtonText="Add Category"
+        loading={loading}
+      />
 
       {loading ? (
         <div className="flex items-center justify-center py-16">

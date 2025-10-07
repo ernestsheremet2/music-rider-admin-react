@@ -1,8 +1,9 @@
 import { useState, useEffect } from 'react';
-import { Plus, RefreshCw } from 'lucide-react';
+import { Plus } from 'lucide-react';
 import type { Article } from '@/types';
 import { supabase } from '@/lib/supabase';
 import ArticleCard from '@/pages/articles/components/ArticleCard.tsx';
+import PageHeader from '@/components/PageHeader';
 
 export default function ArticlesPage() {
   const [articles, setArticles] = useState<Article[]>([]);
@@ -102,29 +103,14 @@ export default function ArticlesPage() {
 
   return (
     <div>
-      <div className="mb-8">
-        <div className="flex items-center justify-between mb-2">
-          <h1 className="text-4xl font-bold text-gray-800">Articles</h1>
-          <div className="flex gap-3">
-            <button
-              onClick={fetchArticles}
-              disabled={loading}
-              className="flex items-center gap-2 px-4 py-2 bg-gray-600 text-white rounded-lg hover:bg-gray-700 transition-colors disabled:opacity-50"
-            >
-              <RefreshCw size={20} className={loading ? 'animate-spin' : ''} />
-              Refresh
-            </button>
-            <button
-              onClick={() => setShowForm(true)}
-              className="flex items-center gap-2 px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors shadow-md hover:shadow-lg"
-            >
-              <Plus size={20} />
-              Add Article
-            </button>
-          </div>
-        </div>
-        <p className="text-gray-600">Manage articles and blog posts</p>
-      </div>
+      <PageHeader
+        title="Articles"
+        subtitle="Manage articles and blog posts"
+        onRefresh={fetchArticles}
+        onAdd={() => setShowForm(true)}
+        addButtonText="Add Article"
+        loading={loading}
+      />
 
       {loading ? (
         <div className="flex items-center justify-center py-16">

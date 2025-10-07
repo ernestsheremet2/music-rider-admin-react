@@ -1,7 +1,8 @@
-import { CreditCard as Edit, Plus, RefreshCw, Tags as TagsIcon, Trash2 } from 'lucide-react';
+import { CreditCard as Edit, Plus, Tags as TagsIcon, Trash2 } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import type { Tag } from '@/types';
 import { supabase } from '@/lib/supabase';
+import PageHeader from '@/components/PageHeader';
 
 export default function TagsPage() {
   const [tags, setTags] = useState<Tag[]>([]);
@@ -89,29 +90,14 @@ export default function TagsPage() {
 
   return (
     <div>
-      <div className="mb-8">
-        <div className="flex items-center justify-between mb-2">
-          <h1 className="text-4xl font-bold text-gray-800">Tags</h1>
-          <div className="flex gap-3">
-            <button
-              onClick={fetchTags}
-              disabled={loading}
-              className="flex items-center gap-2 px-4 py-2 bg-gray-600 text-white rounded-lg hover:bg-gray-700 transition-colors disabled:opacity-50"
-            >
-              <RefreshCw size={20} className={loading ? 'animate-spin' : ''} />
-              Refresh
-            </button>
-            <button
-              onClick={() => setShowForm(true)}
-              className="flex items-center gap-2 px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors shadow-md hover:shadow-lg"
-            >
-              <Plus size={20} />
-              Add Tag
-            </button>
-          </div>
-        </div>
-        <p className="text-gray-600">Manage equipment tags</p>
-      </div>
+      <PageHeader
+        title="Tags"
+        subtitle="Manage equipment tags"
+        onRefresh={fetchTags}
+        onAdd={() => setShowForm(true)}
+        addButtonText="Add Tag"
+        loading={loading}
+      />
 
       {loading ? (
         <div className="flex items-center justify-center py-16">
