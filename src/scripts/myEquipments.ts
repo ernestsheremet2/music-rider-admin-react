@@ -2,12 +2,12 @@ export const slugs = {
   musicianIds: 'musicianIds',
   instrument: 'instrument',
   equipment: 'equipment',
-  microphones: 'microphones', // incorrect naming
-  stands: 'stands',
-  connect: 'connect',
-  extensions: 'extensions',
+  microphones: 'microphone', // incorrect naming
+  stands: 'stand',
+  connect: 'connector',
+  extensions: 'extra',
   monitorIds: 'monitorIds',
-  monitors: 'monitors',
+  monitors: 'monitor',
 } as const;
 
 export const tags = {

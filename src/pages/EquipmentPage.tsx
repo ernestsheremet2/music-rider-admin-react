@@ -220,7 +220,7 @@ export default function EquipmentPage() {
   };
 
   return (
-    <div>
+    <div className='relative'>
       <div className="mb-4">
         <div className="flex items-center justify-between mb-2">
           <h1 className="text-4xl font-bold text-gray-800">Equipment</h1>
@@ -286,11 +286,13 @@ export default function EquipmentPage() {
         </div>
       </div>
 
-      {loading ? (
-        <div className="flex items-center justify-center py-16">
+      {loading && (
+        <div className="absolute left-0 right-0 top-0 bottom-0 -m-8 min-h-screen bg-black/30 flex items-center justify-center py-16 transition">
           <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600"></div>
         </div>
-      ) : equipment.length === 0 ? (
+      )}
+
+      {(equipment.length === 0 && !loading) ? (
         <div className="text-center py-16">
           <p className="text-gray-500 text-lg mb-4">No equipment found</p>
           <button

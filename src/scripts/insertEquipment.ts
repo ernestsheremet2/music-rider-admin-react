@@ -19,6 +19,15 @@ import { EquipmentItem, mainBD } from './myEquipments.js';
 //     return base64;
 //   };
 
+async function showCategories() {
+        const { data, error } = await supabase
+          .from('categories')
+          .select('id, name')
+          .order('name', { ascending: true });
+
+    console.log(data);
+}
+
 async function createEquipment(input: EquipmentItem) {
   try {
     // First, get the category ID
@@ -99,3 +108,4 @@ async function insertAllEquipment() {
 
 // Run the script
 insertAllEquipment();
+// showCategories();
