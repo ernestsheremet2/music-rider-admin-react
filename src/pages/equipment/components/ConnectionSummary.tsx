@@ -1,4 +1,4 @@
-import { ConnectionType, ConnectionTypeLabels, ConnectionInputs, ConnectionOutputs } from '../types';
+import { ConnectionType, ConnectionTypeLabels, ConnectionInputs, ConnectionOutputs } from '@/types';
 
 type ConnectionSummaryProps = {
   connections: ConnectionInputs | ConnectionOutputs;

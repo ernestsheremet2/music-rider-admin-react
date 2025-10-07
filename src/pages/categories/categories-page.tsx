@@ -1,30 +1,29 @@
-import { CreditCard as Edit, Plus, RefreshCw, Tags as TagsIcon, Trash2 } from 'lucide-react';
-import { useEffect, useState } from 'react';
-import type { Tag } from '../types';
-import { supabase } from '../lib/supabase';
+import type { Category } from '@/types';
+import { useState, useEffect } from 'react';
+import { Plus, RefreshCw, CreditCard as Edit, Trash2, Folder as CategoryIcon } from 'lucide-react';
+import { supabase } from '@/lib/supabase';
 
-export default function TagsPage() {
-  const [tags, setTags] = useState<Tag[]>([]);
+export default function CategoriesPage() {
+  const [categories, setCategories] = useState<Category[]>([]);
   const [loading, setLoading] = useState(true);
   const [showForm, setShowForm] = useState(false);
-  const [editingTag, setEditingTag] = useState<Tag | undefined>();
+  const [editingCategory, setEditingCategory] = useState<Category | undefined>();
   const [formName, setFormName] = useState('');
 
   useEffect(() => {
-    fetchTags();
+    void fetchCategories();
   }, []);
 
-  const fetchTags = async () => {
+  const fetchCategories = async () => {
     setLoading(true);
     const { data, error } = await supabase
-      .from('tags')
-      .select('id, name')
-      .order('name', { ascending: true });
+      .from('categories')
+      .select('*')
 
     if (error) {
-      console.error('Error fetching tags:', error);
+      console.error('Error fetching categories:', error);
     } else {
-      setTags(data || []);
+      setCategories(data || []);
     }
     setLoading(false);
   };
@@ -33,57 +32,57 @@ export default function TagsPage() {
     e.preventDefault();
     if (!formName.trim()) return;
 
-    if (editingTag) {
+    if (editingCategory) {
       const { error } = await supabase
-        .from('tags')
-        .update({ name: formName })
-        .eq('id', editingTag.id);
+        .from('categories')
+        .update({ name: formName, updated_at: new Date().toISOString() })
+        .eq('id', editingCategory.id);
 
       if (error) {
-        console.error('Error updating tag:', error);
-        alert('Failed to update tag');
+        console.error('Error updating category:', error);
+        alert('Failed to update category');
       } else {
         setShowForm(false);
-        setEditingTag(undefined);
+        setEditingCategory(undefined);
         setFormName('');
-        fetchTags();
+        void fetchCategories();
       }
     } else {
-      const { error } = await supabase.from('tags').insert([{ name: formName }]);
+      const { error } = await supabase.from('categories').insert([{ name: formName }]);
 
       if (error) {
-        console.error('Error creating tag:', error);
-        alert('Failed to create tag');
+        console.error('Error creating category:', error);
+        alert('Failed to create category');
       } else {
         setShowForm(false);
         setFormName('');
-        fetchTags();
+        void fetchCategories();
       }
     }
   };
 
-  const handleEdit = (tag: Tag) => {
-    setEditingTag(tag);
-    setFormName(tag.name);
+  const handleEdit = (category: Category) => {
+    setEditingCategory(category);
+    setFormName(category.name);
     setShowForm(true);
   };
 
   const handleDelete = async (id: string) => {
-    if (!confirm('Are you sure you want to delete this tag?')) return;
+    if (!confirm('Are you sure you want to delete this category?')) return;
 
-    const { error } = await supabase.from('tags').delete().eq('id', id);
+    const { error } = await supabase.from('categories').delete().eq('id', id);
 
     if (error) {
-      console.error('Error deleting tag:', error);
-      alert('Failed to delete tag');
+      console.error('Error deleting category:', error);
+      alert('Failed to delete category');
     } else {
-      fetchTags();
+      void fetchCategories();
     }
   };
 
   const handleCancel = () => {
     setShowForm(false);
-    setEditingTag(undefined);
+    setEditingCategory(undefined);
     setFormName('');
   };
 
@@ -91,10 +90,10 @@ export default function TagsPage() {
     <div>
       <div className="mb-8">
         <div className="flex items-center justify-between mb-2">
-          <h1 className="text-4xl font-bold text-gray-800">Tags</h1>
+          <h1 className="text-4xl font-bold text-gray-800">Categories</h1>
           <div className="flex gap-3">
             <button
-              onClick={fetchTags}
+              onClick={fetchCategories}
               disabled={loading}
               className="flex items-center gap-2 px-4 py-2 bg-gray-600 text-white rounded-lg hover:bg-gray-700 transition-colors disabled:opacity-50"
             >
@@ -106,54 +105,54 @@ export default function TagsPage() {
               className="flex items-center gap-2 px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors shadow-md hover:shadow-lg"
             >
               <Plus size={20} />
-              Add Tag
+              Add Category
             </button>
           </div>
         </div>
-        <p className="text-gray-600">Manage equipment tags</p>
+        <p className="text-gray-600">Manage equipment categories</p>
       </div>
 
       {loading ? (
         <div className="flex items-center justify-center py-16">
           <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600"></div>
         </div>
-      ) : tags.length === 0 ? (
+      ) : categories.length === 0 ? (
         <div className="text-center py-16">
-          <p className="text-gray-500 text-lg mb-4">No tags found</p>
+          <p className="text-gray-500 text-lg mb-4">No categories found</p>
           <button
             onClick={() => setShowForm(true)}
             className="inline-flex items-center gap-2 px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
           >
             <Plus size={20} />
-            Add Your First Tag
+            Add Your First Category
           </button>
         </div>
       ) : (
-        <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-4">
-          {tags.map((tag) => (
+        <div className="grid grid-cols-1 xl:grid-cols-2 gap-4">
+          {categories.map((category) => (
             <div
-              key={tag.id}
+              key={category.id}
               className="bg-white rounded-lg shadow-sm hover:shadow-md transition-shadow border border-gray-200"
             >
-              <div className="flex items-center gap-4 p-4">
-                <div className="w-10 h-10 bg-gradient-to-br from-purple-50 to-pink-50 rounded-lg flex items-center justify-center flex-shrink-0">
-                  <TagsIcon size={20} className="text-purple-600" />
+              <div className="flex items-center gap-6 p-4">
+                <div className="w-12 h-12 bg-gradient-to-br from-green-50 to-teal-50 rounded-lg flex items-center justify-center flex-shrink-0">
+                  <CategoryIcon size={24} className="text-green-600" />
                 </div>
 
                 <div className="flex-1 min-w-0">
-                  <h3 className="text-lg font-bold text-gray-800 truncate">{tag.name}</h3>
+                  <h3 className="text-xl font-bold text-gray-800">{category.name}</h3>
                 </div>
 
                 <div className="flex gap-2 flex-shrink-0">
                   <button
-                    onClick={() => handleEdit(tag)}
-                    className="flex items-center justify-center gap-2 p-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
+                    onClick={() => handleEdit(category)}
+                    className="flex items-center justify-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
                   >
                     <Edit size={16} />
                   </button>
                   <button
-                    onClick={() => handleDelete(tag.id)}
-                    className="flex items-center justify-center p-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors"
+                    onClick={() => handleDelete(category.id)}
+                    className="flex items-center justify-center px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors"
                   >
                     <Trash2 size={16} />
                   </button>
@@ -169,14 +168,14 @@ export default function TagsPage() {
           <div className="bg-white rounded-lg shadow-xl max-w-md w-full">
             <div className="p-6 border-b">
               <h2 className="text-2xl font-bold text-gray-800">
-                {editingTag ? 'Edit Tag' : 'Add New Tag'}
+                {editingCategory ? 'Edit Category' : 'Add New Category'}
               </h2>
             </div>
 
             <form onSubmit={handleSubmit} className="p-6">
               <div className="mb-4">
                 <label className="block text-sm font-medium text-gray-700 mb-1">
-                  Tag Name *
+                  Category Name *
                 </label>
                 <input
                   type="text"
@@ -184,7 +183,7 @@ export default function TagsPage() {
                   value={formName}
                   onChange={(e) => setFormName(e.target.value)}
                   className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                  placeholder="Enter tag name"
+                  placeholder="Enter category name"
                 />
               </div>
 
@@ -200,7 +199,7 @@ export default function TagsPage() {
                   type="submit"
                   className="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
                 >
-                  {editingTag ? 'Update' : 'Create'}
+                  {editingCategory ? 'Update' : 'Create'}
                 </button>
               </div>
             </form>

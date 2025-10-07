@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Plus, RefreshCw, Search } from 'lucide-react';
-import { supabase } from '../lib/supabase';
+import { supabase } from '@/lib/supabase';
 import { Equipment, Tag, Category, type EquipmentTagJoin, type EquipmentTag } from '@/types';
-import { useLocale } from '../lib/locale-context';
-import { localizedContent } from '../lib/locales';
-import EquipmentCard from '@/components/EquipmentCard';
-import EquipmentForm from '@/components/EquipmentForm';
+import { useLocale } from '@/lib/locale-context';
+import { localizedContent } from '@/lib/locales';
+import EquipmentCard from '@/pages/equipment/components/EquipmentCard.tsx';
+import EquipmentForm from '@/pages/equipment/components/EquipmentForm.tsx';
 
 type CategoryWithCount = Category & { count: number };
 
@@ -91,7 +91,7 @@ export default function EquipmentPage() {
         const searchLower = searchQuery.toLowerCase();
         return name.toLowerCase().includes(searchLower) ||
                description.toLowerCase().includes(searchLower) ||
-               eq.tags.some(tag => tag.name.toLowerCase().includes(searchLower));
+               eq.tags.some((tag: Tag) => tag.name.toLowerCase().includes(searchLower));
       });
     }
 
@@ -214,7 +214,13 @@ export default function EquipmentPage() {
   };
 
   return (
-    <div className='relative'>
+    <div>
+      {loading && (
+        <div className="absolute left-0 right-0 top-0 bottom-0 -m-8 min-h-screen bg-black/30 flex items-center justify-center py-16 transition z-10">
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600"></div>
+        </div>
+      )}
+
       <div className="mb-4">
         <div className="flex items-center justify-between mb-2">
           <h1 className="text-4xl font-bold text-gray-800">Equipment</h1>
@@ -279,12 +285,6 @@ export default function EquipmentPage() {
           <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" size={20} />
         </div>
       </div>
-
-      {loading && (
-        <div className="absolute left-0 right-0 top-0 bottom-0 -m-8 min-h-screen bg-black/30 flex items-center justify-center py-16 transition">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600"></div>
-        </div>
-      )}
 
       {(equipment.length === 0 && !loading) ? (
         <div className="text-center py-16">

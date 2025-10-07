@@ -1,9 +1,9 @@
 import * as Icons from 'lucide-react';
 import { ArrowLeftCircle, ArrowRightCircle, Pencil as Edit, Trash2 } from 'lucide-react';
-import { useLocale } from '../lib/locale-context';
-import { localizedContent } from '../lib/locales';
-import ConnectionSummary from './ConnectionSummary';
-import { Equipment } from '../types';
+import { useLocale } from '@/lib/locale-context.tsx';
+import { localizedContent } from '@/lib/locales.ts';
+import ConnectionSummary from '@/pages/equipment/components/ConnectionSummary.tsx';
+import { Equipment } from '@/types';
 
 type EquipmentCardProps = {
   equipment: Equipment;

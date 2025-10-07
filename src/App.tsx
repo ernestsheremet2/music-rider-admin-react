@@ -1,10 +1,10 @@
 import { Routes, Route, Navigate, Outlet } from 'react-router-dom';
 import Navigation from './components/Navigation';
-import EquipmentPage from './pages/EquipmentPage';
-import TagsPage from './pages/TagsPage';
-import CategoriesPage from './pages/CategoriesPage';
-import ArticlesPage from './pages/ArticlesPage';
-import InternationalPage from './pages/InternationalPage';
+import EquipmentPage from '@/pages/equipment';
+import TagsPage from '@/pages/tags';
+import CategoriesPage from '@/pages/categories';
+import ArticlesPage from '@/pages/articles';
+import InternationalPage from '@/pages/international';
 import ProfilePage from './pages/ProfilePage';
 import LoginPage from './pages/LoginPage';
 import RegisterPage from './pages/RegisterPage';
@@ -47,8 +47,8 @@ function AppRoutes() {
         <ProtectedRoute>
           <div className="flex h-screen bg-gradient-to-br from-gray-50 to-gray-100">
             <Navigation />
-            <main className="flex-1 overflow-y-auto">
-              <div className="max-w-7xl mx-auto px-8 py-8">
+            <main className="flex-1 overflow-y-auto relative">
+              <div className="max-w-7xl mx-auto p-8">
                   <Outlet />
               </div>
             </main>

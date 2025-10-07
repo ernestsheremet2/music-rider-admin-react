@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Plus, RefreshCw, CreditCard as Edit, Trash2, Globe } from 'lucide-react';
-import type { Translation } from '../types';
-import { supabase } from '../lib/supabase';
+import type { Translation } from '@/types';
+import { supabase } from '@/lib/supabase';
 
 export default function InternationalPage() {
   const [translations, setTranslations] = useState<Translation[]>([]);
