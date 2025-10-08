@@ -37,7 +37,7 @@ export default function EquipmentCard({ equipment, onEdit, onDelete }: Equipment
             <img
               src={equipment.picture}
               alt={displayName}
-              className="w-full h-full object-cover"
+              className="w-full h-full object-contain"
             />
           ) : IconComponent ? (
             <IconComponent size={40} className="text-blue-600" strokeWidth={1.5} />

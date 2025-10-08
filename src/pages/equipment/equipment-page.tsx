@@ -57,7 +57,8 @@ export default function EquipmentPage() {
     setLoading(true);
     let query = supabase
       .from('equipment')
-      .select('*');
+      .select('*')
+      .order('created_at', { ascending: false });
 
     if (selectedMarker !== 'all') {
       query = query.eq('marker', selectedMarker);
@@ -98,12 +99,12 @@ export default function EquipmentPage() {
       });
     }
 
-    // Sort by localized name
-    filteredEquipment.sort((a, b) => {
-      const nameA = localizedContent(a.name, locale);
-      const nameB = localizedContent(b.name, locale);
-      return nameA.localeCompare(nameB);
-    });
+    // // Sort by localized name
+    // filteredEquipment.sort((a, b) => {
+    //   const nameA = localizedContent(a.name, locale);
+    //   const nameB = localizedContent(b.name, locale);
+    //   return nameA.localeCompare(nameB);
+    // });
 
     setEquipment(filteredEquipment);
     setLoading(false);
