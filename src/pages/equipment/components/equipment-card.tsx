@@ -65,23 +65,25 @@ export default function EquipmentCard({ equipment, onEdit, onDelete }: Equipment
           )}
         </div>
 
-          <div className="flex flex-row gap-3 flex-shrink-0">
-            <div className="flex items-start gap-2 min-w-[120px]">
-              <ArrowRightCircle size={18} className="text-green-600 mt-0.5 flex-shrink-0" />
-              <div>
-                <span className="text-gray-500 text-sm block mb-1">Inputs</span>
-                <ConnectionSummary connections={equipment.inputs} />
-              </div>
+        {/* <div className="flex flex-row gap-3 flex-shrink-0">
+          <div className="flex items-start gap-2 min-w-[120px]">
+            <ArrowRightCircle size={18} className="text-green-600 mt-0.5 flex-shrink-0" />
+            <div>
+              <span className="text-gray-500 text-sm block mb-1">Inputs</span>
+              <ConnectionSummary connections={equipment.inputs} />
             </div>
+          </div>
 
-            <div className="flex items-start gap-2 min-w-[120px]">
-              <ArrowLeftCircle size={18} className="text-blue-600 mt-0.5 flex-shrink-0" />
-              <div>
-                <span className="text-gray-500 text-sm block mb-1">Outputs</span>
-                <ConnectionSummary connections={equipment.outputs} />
-              </div>
+          <div className="flex items-start gap-2 min-w-[120px]">
+            <ArrowLeftCircle size={18} className="text-blue-600 mt-0.5 flex-shrink-0" />
+            <div>
+              <span className="text-gray-500 text-sm block mb-1">Outputs</span>
+              <ConnectionSummary connections={equipment.outputs} />
             </div>
-          </div>        <div className="flex gap-2 flex-shrink-0">
+          </div>
+        </div> */}
+
+        <div className="flex gap-2 flex-shrink-0">
           <button
             onClick={() => onEdit(equipment)}
             className="flex items-center justify-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
